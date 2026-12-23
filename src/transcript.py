@@ -46,6 +46,7 @@ def main():
         bubbles.append(f'<div class="msg bot{" refused" if r["refused"] else ""}" dir="{"rtl" if r["lang"] == "ar" else "ltr"}">{body}'
                        f'<div class="meta">{html.escape(meta)}</div></div>')
 
+    HELD = json.loads((ROOT / "eval" / "report_heldout.json").read_text())
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -78,10 +79,10 @@ def main():
   <div class="banner">Demo shop. The products, policies and order numbers are invented for this sample. Nothing here
      is a real shop's policy.</div>
   {chr(10).join(bubbles)}
-  <footer>Evaluation: answer accuracy {json.loads((ROOT / "eval" / "report.json").read_text())["answer_accuracy"]:.1%},
-     refusal correctness {json.loads((ROOT / "eval" / "report.json").read_text())["refusal_correctness"]:.1%},
-     hallucination rate {json.loads((ROOT / "eval" / "report.json").read_text())["hallucination_rate"]:.1%}
-     on 50 questions. Code MIT. Run it locally with <code>python3 app/server.py</code>.</footer>
+  <footer>Held-out evaluation: answer accuracy {HELD["answer_accuracy"]:.1%},
+     refusal correctness {HELD["refusal_correctness"]:.1%},
+     hallucination rate {HELD["hallucination_rate"]:.1%} on {HELD["items"]} questions written after the fixes.
+     Code MIT. Run it locally with <code>python3 app/server.py</code>.</footer>
 </div>
 </body>
 </html>
