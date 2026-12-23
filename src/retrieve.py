@@ -4,6 +4,8 @@ import pathlib
 import re
 from collections import Counter
 
+import dense
+
 from text import expand, is_arabic, tokens
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -51,6 +53,29 @@ class Index:
         self.n = len(self.chunks)
         self.avgdl = sum(len(c["tokens"]) for c in self.chunks) / max(self.n, 1)
         self.tf = [Counter(c["tokens"]) for c in self.chunks]
+        self._matrix = None
+        self._matrix_loaded = False
+
+    def dense_matrix(self):
+        if not self._matrix_loaded:
+            self._matrix_loaded = True
+            if dense.available():
+                self._matrix = dense.chunk_matrix(self.chunks)
+        return self._matrix
+
+    def hybrid_search(self, query, k=4, lang=None, rrf_k=60):
+        """BM25 and dense rankings fused with reciprocal rank fusion, so neither has to win outright."""
+        lexical = self.search(query, k=len(self.chunks), lang=lang)
+        matrix = self.dense_matrix()
+        fused = {}
+        for rank, (_, chunk) in enumerate(lexical):
+            i = self.chunks.index(chunk)
+            fused[i] = fused.get(i, 0.0) + 1.0 / (rrf_k + rank + 1)
+        if matrix is not None:
+            for rank, i in enumerate(dense.ranking(query, self.chunks, matrix, lang=lang)[:len(self.chunks)]):
+                fused[i] = fused.get(i, 0.0) + 1.0 / (rrf_k + rank + 1)
+        ordered = sorted(fused.items(), key=lambda kv: -kv[1])
+        return [(score, self.chunks[i]) for i, score in ordered[:k]]
 
     def idf(self, term):
         return math.log(1 + (self.n - self.df[term] + 0.5) / (self.df[term] + 0.5))

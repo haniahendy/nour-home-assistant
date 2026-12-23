@@ -7,7 +7,7 @@ import gate  # noqa: E402
 from retrieve import Index  # noqa: E402
 from text import is_arabic, tokens  # noqa: E402
 
-MIN_SCORE = 1.3          # below this the documents are treated as silent
+MIN_SCORE = 0.0          # the fused score is a rank sum, so relevance is enforced by coverage and the gate
 MIN_COVERAGE = 0.25      # share of the question's content words the passage must contain
 MIN_IDF = 1.8            # the passage must match at least one word that is not shop boilerplate
 SAME_DOC_RATIO = 0.5    # a second section from the same document is added when it scores close
@@ -30,7 +30,7 @@ class Assistant:
         lang = "ar" if is_arabic(question) else "en"
         if not tokens(question):
             return self._refusal(lang, [])
-        hits = self.index.search(question, k=4, lang=lang)
+        hits = self.index.hybrid_search(question, k=4, lang=lang)
         q_all = list(dict.fromkeys(tokens(question)))
         q = [t for t in q_all if t not in gate.GENERIC] or q_all
         coverage = 0.0

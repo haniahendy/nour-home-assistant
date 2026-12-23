@@ -2,23 +2,23 @@
  {
   "lang": "en",
   "question": "How long do I have to return an item?",
-  "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nWindow: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the\ncourier marks the parcel delivered, not the day you ordered.\n\nCondition: Items must be unused, unwashed and in the original packaging with the tags attached. Bedding and towels can be\nreturned only if the packaging is unopened, for hygiene reasons.",
+  "answer": "From the returns policy:\n\nWindow: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the\ncourier marks the parcel delivered, not the day you ordered.\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nRefund timing: Refunds go back to the original payment method within 5 working days of the parcel reaching our warehouse.\nCash-on-delivery orders are refunded by bank transfer or wallet, so we ask for those details when the return is\napproved.",
   "refused": false,
   "sources": [
-   {
-    "doc": "returns",
-    "section": "How to start a return"
-   },
    {
     "doc": "returns",
     "section": "Window"
    },
    {
     "doc": "returns",
-    "section": "Condition"
+    "section": "How to start a return"
+   },
+   {
+    "doc": "returns",
+    "section": "Refund timing"
    }
   ],
-  "score": 3.357
+  "score": 0.032
  },
  {
   "lang": "en",
@@ -29,9 +29,21 @@
    {
     "doc": "shipping",
     "section": "International"
+   },
+   {
+    "doc": "returns",
+    "section": "Window"
+   },
+   {
+    "doc": "payment",
+    "section": "When you are charged"
+   },
+   {
+    "doc": "returns",
+    "section": "Refund timing"
    }
   ],
-  "score": 1.887
+  "score": 0.03
  },
  {
   "lang": "ar",
@@ -52,7 +64,7 @@
     "section": "إزاي تبدأ الاسترجاع"
    }
   ],
-  "score": 4.001
+  "score": 0.033
  },
  {
   "lang": "ar",
@@ -65,12 +77,12 @@
     "section": "الشحن الدولي"
    }
   ],
-  "score": 2.556
+  "score": 0.033
  },
  {
   "lang": "en",
   "question": "What size duvet cover do I need for a king bed?",
-  "answer": "From the sizing policy:\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.\n\nIf you are between sizes: Take the larger size for duvet covers and the smaller for rugs. If it is wrong, the first exchange is free.",
+  "answer": "From the sizing policy:\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.\n\nIf you are between sizes: Take the larger size for duvet covers and the smaller for rugs. If it is wrong, the first exchange is free.\n\nRugs: Sizes are the pile size, not the room size: 120×180 cm suits a small bedroom, 160×230 cm a living area, 200×300 cm a\nlarge living room. Add 40 cm on each side to the furniture footprint when choosing.",
   "refused": false,
   "sources": [
    {
@@ -80,9 +92,13 @@
    {
     "doc": "sizing",
     "section": "If you are between sizes"
+   },
+   {
+    "doc": "sizing",
+    "section": "Rugs"
    }
   ],
-  "score": 9.162
+  "score": 0.033
  },
  {
   "lang": "en",
@@ -99,7 +115,7 @@
     "section": "Cash on delivery"
    }
   ],
-  "score": 5.949
+  "score": 0.033
  },
  {
   "lang": "ar",
@@ -107,10 +123,6 @@
   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
   "refused": true,
   "sources": [
-   {
-    "doc": "sizing",
-    "section": "If you are between sizes"
-   },
    {
     "doc": "returns",
     "section": "Exchanges"
@@ -121,31 +133,60 @@
    },
    {
     "doc": "sizing",
-    "section": "Towels"
+    "section": "If you are between sizes"
+   },
+   {
+    "doc": "returns",
+    "section": "Condition"
    }
   ],
-  "score": 2.798
+  "score": 0.031
  },
  {
   "lang": "en",
   "question": "My tracking has not moved for four days, what do I do?",
-  "answer": "From the tracking policy:\n\nIf tracking has not moved for 3 days: Message us with the order number. We open a courier investigation, which takes up to 48 hours, and we ship a\nreplacement if the parcel is confirmed lost.",
+  "answer": "From the tracking policy:\n\nIf tracking has not moved for 3 days: Message us with the order number. We open a courier investigation, which takes up to 48 hours, and we ship a\nreplacement if the parcel is confirmed lost.\n\nWhere to track: Send your order number to the shop and we reply with the tracking number and the courier's link. Order numbers look\nlike NH-10234. Tracking numbers starting with NH are our own fleet, AR is Aramex.\n\nWhat the statuses mean: \"Packed\" means the parcel is ready and waiting for the courier. \"Out for delivery\" means it is on the van today.\n\"Delivery attempted\" means the courier could not hand it over and will try again the next working day, twice; after\ntwo failed attempts the parcel returns to the warehouse and we call you.",
   "refused": false,
   "sources": [
    {
     "doc": "tracking",
     "section": "If tracking has not moved for 3 days"
+   },
+   {
+    "doc": "tracking",
+    "section": "Where to track"
+   },
+   {
+    "doc": "tracking",
+    "section": "What the statuses mean"
    }
   ],
-  "score": 7.063
+  "score": 0.033
  },
  {
   "lang": "ar",
   "question": "عندكم ستائر؟",
   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
   "refused": true,
-  "sources": [],
-  "score": 0.0
+  "sources": [
+   {
+    "doc": "payment",
+    "section": "طرق الدفع"
+   },
+   {
+    "doc": "tracking",
+    "section": "معاني الحالات"
+   },
+   {
+    "doc": "sizing",
+    "section": "لو بين مقاسين"
+   },
+   {
+    "doc": "sizing",
+    "section": "الفوط"
+   }
+  ],
+  "score": 0.016
  },
  {
   "lang": "en",
@@ -156,22 +197,46 @@
    {
     "doc": "payment",
     "section": "Discount codes"
+   },
+   {
+    "doc": "sizing",
+    "section": "If you are between sizes"
+   },
+   {
+    "doc": "payment",
+    "section": "Ways to pay"
+   },
+   {
+    "doc": "returns",
+    "section": "Exchanges"
    }
   ],
-  "score": 3.721
+  "score": 0.033
  },
  {
   "lang": "en",
   "question": "What is the price of the towel set of four?",
-  "answer": "From the catalogue policy:\n\nStock: Sheet sets and towels ship from the Cairo warehouse. Rugs NH-301 and NH-302 are made to order and take 10 working\ndays before dispatch. Pillows NH-501 are out of stock until 15 January.",
-  "refused": false,
+  "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+  "refused": true,
   "sources": [
+   {
+    "doc": "sizing",
+    "section": "Towels"
+   },
    {
     "doc": "catalogue",
     "section": "Stock"
+   },
+   {
+    "doc": "returns",
+    "section": "Condition"
+   },
+   {
+    "doc": "shipping",
+    "section": "Inside Egypt"
    }
   ],
-  "score": 2.809
+  "score": 0.033
  },
  {
   "lang": "ar",
@@ -184,6 +249,6 @@
     "section": "المخزون"
    }
   ],
-  "score": 3.655
+  "score": 0.033
  }
 ]

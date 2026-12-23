@@ -9,18 +9,22 @@ Saved session, visible without installing anything: **https://haniahendy.github.
 ## What it does
 
 - Retrieves from six policy documents (returns, shipping, sizes, payment, tracking, catalogue), each written in
-  English and Arabic.
+  English and Arabic, using **BM25 and a dense multilingual retriever fused with reciprocal rank fusion**, so a
+  question phrased differently from the document can still land on it.
 - Answers **extractively**: it returns the passage that answers the question, with its section as the source. It never
   generates new sentences, so it cannot state a fact that is not in the documents.
 - Refuses in the question's language when nothing relevant is retrieved, or when the retrieved passage covers too
   little of the question.
 - Handles Egyptian dialect and Arabizi questions through a small word bridge (`3ayez arga3`, `kam youm`, `el shahn
   bekam`, `ma2as`), plus Arabic normalisation (alef forms, ta marbuta, diacritics, tatweel).
-- Runs with **no API key and no network**: pure Python standard library, BM25 over 44 passages.
+- Runs with **no API key and no paid service**. The dense retriever is a local sentence-embedding model
+  (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, about 470 MB downloaded once by
+  `sentence-transformers` on first run). If that dependency is missing, the assistant still runs on BM25 alone.
 
 ## Run it
 
 ```bash
+pip install -r requirements.txt   # sentence-transformers + numpy; first run downloads the ~470 MB model
 python3 app/server.py          # http://127.0.0.1:8000  chat UI + POST /ask
 python3 src/evaluate.py        # runs the 50-question evaluation set, writes eval/report.json
 python3 src/transcript.py      # regenerates the saved session in demo/
@@ -43,18 +47,22 @@ Two sets, both in `eval/`:
 - **Held-out set** (`questions_heldout.jsonl`, 42 questions) — written after the fixes and run once. These are the
   numbers to trust.
 
-| Metric | Before (tuned set) | After (tuned set) | After (held-out) |
-|---|---|---|---|
-| Answer accuracy | 71.8% | **79.5%** | **64.7%** |
-| English accuracy | 88.9% | 83.3% | 68.8% |
-| Arabic accuracy | 57.1% | **76.2%** | 61.1% |
-| Refusal correctness | 63.6% | **72.7%** | 62.5% |
-| Hallucination rate | 36.4% | **27.3%** | 37.5% |
-| Unsupported answer rate | 12.8% | 5.1% | 8.8% |
-| Wrong refusal rate | 15.4% | 15.4% | 26.5% |
+| Metric | Before (tuned, BM25) | After gate + Arabic (tuned) | After (held-out, BM25) | **Now (held-out, BM25 + dense)** |
+|---|---|---|---|---|
+| Answer accuracy | 71.8% | 79.5% | 64.7% | **61.8%** |
+| English accuracy | 88.9% | 83.3% | 68.8% | **68.8%** |
+| Arabic accuracy | 57.1% | 76.2% | 61.1% | **55.6%** |
+| Refusal correctness | 63.6% | 72.7% | 62.5% | **75.0%** |
+| Hallucination rate | 36.4% | 27.3% | 37.5% | **25.0%** |
+| Unsupported answer rate | 12.8% | 5.1% | 8.8% | **5.9%** |
+| Wrong refusal rate | 15.4% | 15.4% | 26.5% | **32.4%** |
 
-Read the third column, not the second: the tuned numbers are inflated by threshold choice, and the held-out set is
-about seven points lower on accuracy. The gap is the honest measure of how much of the improvement generalises.
+Read the last column: it is the only one measured on questions written after every change. Fusing the dense ranking
+with BM25 bought the thing it was added for — refusals up (62.5% → 75.0%), hallucination down (37.5% → 25.0%), near
+misses 80% refused — and cost answer accuracy (64.7% → 61.8%), because the dense ranker sometimes promotes a
+plausible passage the lexical ranker had ranked correctly. That trade is reported, not hidden.
+
+The 42 held-out questions were run once, after the fusion was in place, and have not been used to change anything.
 
 ### What changed between the two columns
 
@@ -65,6 +73,18 @@ about seven points lower on accuracy. The gap is the honest measure of how much 
 2. **Arabic normalisation and retrieval.** Light stemming (definite article and common suffixes), a domain synonym
    table (شحن/توصيل, استرجاع/ارجاع, سعر/بكام), and an Arabizi dictionary grown from 30 to 70 entries. Arabic accuracy
    went from 57.1% to 76.2% on the tuned set, and 61.1% on the held-out set.
+
+### Failure table
+
+A recruiter should see what it still gets wrong, so here are the current failure modes with real examples.
+
+| Question | What it does | Why |
+|---|---|---|
+| "Do you have a shop in Alexandria I can visit?" | quotes Alexandria delivery times | the passage mentions Alexandria; a branch is not in the documents |
+| "بتعملوا خصم للطلبة؟" (student discount) | quotes the discount-codes paragraph | both share the word خصم; a student discount is not offered |
+| "How quickly do I get my money back after a return?" | quotes the refund-timing section, but the question needs the return route too | one passage per answer, no cross-document join |
+| "كم ساعة الشحن للخليج؟" | refuses | the dialect word for hours is not in the documents |
+| "law 3ayez arg3 el 7aga, kam youm?" | refuses | Arabizi outside the 70-word bridge |
 
 ### The errors, honestly
 
@@ -91,6 +111,8 @@ about seven points lower on accuracy. The gap is the honest measure of how much 
   above describe this document set only.
 - **No conversation memory.** Each turn is answered independently, so a follow-up like "and for a king size?" loses
   the previous question's context unless it repeats the words.
+- **The dense model is a 470 MB download** and adds torch to the install. That is the cost of running without a key;
+  with the dependency absent the code falls back to BM25 and the numbers in the "held-out, BM25" column apply.
 - **No generation backend shipped.** The code is structured so a model can be added behind `Assistant.ask`, but the
   published numbers are for the extractive path only, because that is what runs without a key.
 

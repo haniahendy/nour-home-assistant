@@ -30,7 +30,8 @@ GENERIC = {"long", "much", "many", "time", "item", "items", "order", "question",
            "install", "get", "arrive", "come", "take", "taking", "week", "weeks", "hour", "hours",
            "charge", "fee", "deliver", "delivery", "delivered", "available",
            "كام", "يوم", "سعر", "شحن", "طلب", "ارجع", "استرجاع", "مقاس", "دفع", "وقت", "مده",
-           "بتاع", "حاج", "حاجه", "جوه", "داخل", "بره", "inside", "outside", "egypt", "مصر", "قد", "ايه"}
+           "بتاع", "حاج", "حاجه", "جوه", "داخل", "بره", "inside", "outside", "egypt", "مصر", "قد", "ايه",
+           "كم", "ساع", "ساعه"}
 
 
 TIME_UNITS = {"يوم", "ايام", "ساعه", "ساعات", "اسبوع", "شهر", "day", "days", "hour", "hours", "week", "weeks"}
