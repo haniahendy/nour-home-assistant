@@ -1,0 +1,1423 @@
+{
+ "items": 50,
+ "answerable": 39,
+ "should_refuse": 11,
+ "answer_accuracy": 0.718,
+ "refusal_correctness": 0.636,
+ "hallucination_rate": 0.364,
+ "unsupported_answer_rate": 0.128,
+ "wrong_refusal_rate": 0.154,
+ "accuracy_by_language": {
+  "ar": 0.571,
+  "en": 0.889
+ },
+ "refusal_by_language": {
+  "ar": 0.6,
+  "en": 0.667
+ },
+ "refusal_by_type": {
+  "out_of_scope": 1.0,
+  "near_miss": 0.5
+ },
+ "outcomes": {
+  "correct": 28,
+  "correct_refusal": 7,
+  "unsupported": 5,
+  "wrong_refusal": 6,
+  "hallucinated": 4
+ },
+ "failures": [
+  {
+   "id": "en-06",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How long does delivery to the Gulf take?",
+   "expected": [
+    "7 to 12"
+   ],
+   "refused": false,
+   "score": 2.47,
+   "outcome": "unsupported",
+   "missing": [
+    "7 to 12"
+   ],
+   "answer": "From the payment policy:\n\nWays to pay: Cash on delivery, Visa and Mastercard, Meeza, and wallet transfers (Vodafone Cash, InstaPay). We do not take\nbank instalments yet.\n\nCash on delivery: Cash on delivery is available inside Egypt up to an order value of EGP 5,000; above that we ask for prepayment.\nThere is a EGP 15 handling fee on cash-on-delivery orders.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Ways to pay"
+    },
+    {
+     "doc": "payment",
+     "section": "Cash on delivery"
+    }
+   ]
+  },
+  {
+   "id": "en-17",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "What is the price of the wool rug 200 by 300?",
+   "expected": [
+    "5,600"
+   ],
+   "refused": false,
+   "score": 1.908,
+   "outcome": "unsupported",
+   "missing": [
+    "5,600"
+   ],
+   "answer": "From the sizing policy:\n\nRugs: Sizes are the pile size, not the room size: 120×180 cm suits a small bedroom, 160×230 cm a living area, 200×300 cm a\nlarge living room. Add 40 cm on each side to the furniture footprint when choosing.\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "Rugs"
+    },
+    {
+     "doc": "sizing",
+     "section": "Bed linen"
+    }
+   ]
+  },
+  {
+   "id": "ar-01",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الاسترجاع كام يوم؟",
+   "expected": [
+    "30 يوم"
+   ],
+   "refused": false,
+   "score": 1.845,
+   "outcome": "unsupported",
+   "missing": [
+    "30 يوم"
+   ],
+   "answer": "من سياسة الاسترجاع:\n\nإزاي تبدأ الاسترجاع: ابعتلنا رقم الطلب والمنتج اللي عايز ترجعه. بنرد في خلال يوم عمل واحد ببوليصة إرجاع. سلّم الشنطة في أي فرع كوريير؛\nالشحن مجاني لأول إرجاع في الطلب و60 جنيه لكل إرجاع تاني في نفس الطلب.\n\nالاستبدال: الاستبدال بمقاس أو لون تاني مجاني: بنشحن البديل أول ما الكوريير يمسح الإرجاع.\n\nالحالة: المنتج لازم يكون مستعملش ولا اتغسل، وفي علبته الأصلية والتاج لسه موجود. المفارش والفوط مينفعش ترجع إلا لو العلبة\nمقفولة، لأسباب صحية.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "إزاي تبدأ الاسترجاع"
+    },
+    {
+     "doc": "returns",
+     "section": "الاستبدال"
+    },
+    {
+     "doc": "returns",
+     "section": "الحالة"
+    }
+   ]
+  },
+  {
+   "id": "ar-06",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "مقاس الكينج كام؟",
+   "expected": [
+    "180×200"
+   ],
+   "refused": false,
+   "score": 3.008,
+   "outcome": "unsupported",
+   "missing": [
+    "180×200"
+   ],
+   "answer": "من سياسة المقاسات:\n\nالسجاد: المقاسات دي مقاس السجادة نفسها مش مقاس الأوضة: 120×180 سم مناسبة لأوضة صغيرة، 160×230 سم لركنة، 200×300 سم لصالون\nكبير. زوّد 40 سم على كل جنب من مقاس الأثاث وانت بتختار.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "السجاد"
+    }
+   ]
+  },
+  {
+   "id": "ar-07",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "السجادة بتاخد قد ايه قبل الشحن؟",
+   "expected": [
+    "10 أيام عمل"
+   ],
+   "refused": true,
+   "score": 1.352,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "10 أيام عمل"
+   ],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "السجاد"
+    },
+    {
+     "doc": "payment",
+     "section": "امتى بتتحاسب"
+    },
+    {
+     "doc": "shipping",
+     "section": "التجهيز"
+    },
+    {
+     "doc": "catalogue",
+     "section": "المخزون"
+    }
+   ]
+  },
+  {
+   "id": "ar-14",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الكوريير بيحاول كام مرة؟",
+   "expected": [
+    "مرتين"
+   ],
+   "refused": false,
+   "score": 1.492,
+   "outcome": "unsupported",
+   "missing": [
+    "مرتين"
+   ],
+   "answer": "من سياسة الشحن:\n\nالكوريير: بنشتغل مع كورييرين، ورقم التتبع بيقولك مين فيهم: الأرقام اللي بتبدأ بـ NH دي أسطولنا، واللي بتبدأ بـ AR دي أرامكس.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "الكوريير"
+    }
+   ]
+  },
+  {
+   "id": "ar-15",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "سعر طقم الفوط 4 قطع كام؟",
+   "expected": [
+    "1450"
+   ],
+   "refused": true,
+   "score": 2.346,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "1450"
+   ],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "الفوط"
+    }
+   ]
+  },
+  {
+   "id": "ar-17",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "بتقبلوا فيزا؟",
+   "expected": [
+    "فيزا"
+   ],
+   "refused": true,
+   "score": 0.0,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "فيزا"
+   ],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": []
+  },
+  {
+   "id": "dz-01",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "3ayez arga3 7aga, kam youm 3andoko?",
+   "expected": [
+    "30 يوم"
+   ],
+   "refused": true,
+   "score": 0.0,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "30 يوم"
+   ],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "dz-02",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "el shahn bekam gowa masr?",
+   "expected": [
+    "45 جنيه"
+   ],
+   "refused": true,
+   "score": 1.226,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "45 جنيه"
+   ],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Discount codes"
+    },
+    {
+     "doc": "shipping",
+     "section": "International"
+    },
+    {
+     "doc": "shipping",
+     "section": "Couriers"
+    },
+    {
+     "doc": "shipping",
+     "section": "Inside Egypt"
+    }
+   ]
+  },
+  {
+   "id": "dz-03",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "kam youm el estbdal?",
+   "expected": [
+    "مجاني"
+   ],
+   "refused": true,
+   "score": 0.0,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "مجاني"
+   ],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "ref-en-04",
+   "lang": "en",
+   "refuse_type": "near_miss",
+   "question": "Do you have a shop in Alexandria I can visit?",
+   "expected": "refuse",
+   "refused": false,
+   "score": 2.057,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nInside Egypt: Standard delivery takes 2 to 5 working days and costs EGP 45; it is free on orders above EGP 1,500.\nCairo, Giza and Alexandria usually arrive in 2 to 3 days, other governorates in 3 to 5.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "Inside Egypt"
+    }
+   ]
+  },
+  {
+   "id": "ref-en-05",
+   "lang": "en",
+   "refuse_type": "near_miss",
+   "question": "Can you install the rug in my flat?",
+   "expected": "refuse",
+   "refused": false,
+   "score": 2.196,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nInternational: We ship to the Gulf, Jordan and Lebanon: 7 to 12 working days, flat EGP 450, and the customer pays any\ncustoms duty on arrival.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "International"
+    }
+   ]
+  },
+  {
+   "id": "ref-ar-02",
+   "lang": "ar",
+   "refuse_type": "near_miss",
+   "question": "بتعملوا خصم للطلبة؟",
+   "expected": "refuse",
+   "refused": false,
+   "score": 2.002,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "من سياسة الدفع:\n\nأكواد الخصم: كود خصم واحد لكل طلب. الأكواد مينفعش تتجمع مع حد الشحن المجاني: لو الكود نزّل الطلب تحت 1500 جنيه، رسوم الشحن بتتحسب.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "أكواد الخصم"
+    }
+   ]
+  },
+  {
+   "id": "ref-ar-03",
+   "lang": "ar",
+   "refuse_type": "near_miss",
+   "question": "عندكم فرع في اسكندرية؟",
+   "expected": "refuse",
+   "refused": false,
+   "score": 1.723,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "من سياسة الاسترجاع:\n\nإزاي تبدأ الاسترجاع: ابعتلنا رقم الطلب والمنتج اللي عايز ترجعه. بنرد في خلال يوم عمل واحد ببوليصة إرجاع. سلّم الشنطة في أي فرع كوريير؛\nالشحن مجاني لأول إرجاع في الطلب و60 جنيه لكل إرجاع تاني في نفس الطلب.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "إزاي تبدأ الاسترجاع"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "en-01",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How long do I have to return an item?",
+   "expected": [
+    "30 days"
+   ],
+   "refused": false,
+   "score": 3.268,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nWindow: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the\ncourier marks the parcel delivered, not the day you ordered.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "How to start a return"
+    },
+    {
+     "doc": "returns",
+     "section": "Window"
+    }
+   ]
+  },
+  {
+   "id": "en-02",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How much does return shipping cost after the first return?",
+   "expected": [
+    "EGP 60"
+   ],
+   "refused": false,
+   "score": 4.85,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "How to start a return"
+    }
+   ]
+  },
+  {
+   "id": "en-03",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How long does a refund take to come back?",
+   "expected": [
+    "5 working days"
+   ],
+   "refused": false,
+   "score": 2.897,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the returns policy:\n\nRefund timing: Refunds go back to the original payment method within 5 working days of the parcel reaching our warehouse.\nCash-on-delivery orders are refunded by bank transfer or wallet, so we ask for those details when the return is\napproved.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "Refund timing"
+    }
+   ]
+  },
+  {
+   "id": "en-04",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How much is standard delivery inside Egypt?",
+   "expected": [
+    "EGP 45"
+   ],
+   "refused": false,
+   "score": 6.059,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nInside Egypt: Standard delivery takes 2 to 5 working days and costs EGP 45; it is free on orders above EGP 1,500.\nCairo, Giza and Alexandria usually arrive in 2 to 3 days, other governorates in 3 to 5.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "Inside Egypt"
+    }
+   ]
+  },
+  {
+   "id": "en-05",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "When is shipping free?",
+   "expected": [
+    "1,500"
+   ],
+   "refused": false,
+   "score": 3.431,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the payment policy:\n\nDiscount codes: One discount code per order. Codes cannot be combined with the free-shipping threshold: if a code drops the order\nbelow EGP 1,500, the shipping fee applies.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Discount codes"
+    }
+   ]
+  },
+  {
+   "id": "en-06",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How long does delivery to the Gulf take?",
+   "expected": [
+    "7 to 12"
+   ],
+   "refused": false,
+   "score": 2.47,
+   "outcome": "unsupported",
+   "missing": [
+    "7 to 12"
+   ],
+   "answer": "From the payment policy:\n\nWays to pay: Cash on delivery, Visa and Mastercard, Meeza, and wallet transfers (Vodafone Cash, InstaPay). We do not take\nbank instalments yet.\n\nCash on delivery: Cash on delivery is available inside Egypt up to an order value of EGP 5,000; above that we ask for prepayment.\nThere is a EGP 15 handling fee on cash-on-delivery orders.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Ways to pay"
+    },
+    {
+     "doc": "payment",
+     "section": "Cash on delivery"
+    }
+   ]
+  },
+  {
+   "id": "en-07",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "What time do I need to order to get same-day dispatch?",
+   "expected": [
+    "2 pm"
+   ],
+   "refused": false,
+   "score": 3.784,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nDispatch: Orders placed before 2 pm on a working day are dispatched the same day. Orders placed after 2 pm, or on Friday,\nare dispatched the next working day. Friday and public holidays are not working days for dispatch.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "Dispatch"
+    }
+   ]
+  },
+  {
+   "id": "en-08",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "Can I pay cash on delivery for a 6,000 pound order?",
+   "expected": [
+    "5,000"
+   ],
+   "refused": false,
+   "score": 5.256,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the payment policy:\n\nCash on delivery: Cash on delivery is available inside Egypt up to an order value of EGP 5,000; above that we ask for prepayment.\nThere is a EGP 15 handling fee on cash-on-delivery orders.\n\nWays to pay: Cash on delivery, Visa and Mastercard, Meeza, and wallet transfers (Vodafone Cash, InstaPay). We do not take\nbank instalments yet.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Cash on delivery"
+    },
+    {
+     "doc": "payment",
+     "section": "Ways to pay"
+    }
+   ]
+  },
+  {
+   "id": "en-09",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "Is there a fee for cash on delivery?",
+   "expected": [
+    "EGP 15"
+   ],
+   "refused": false,
+   "score": 7.158,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the payment policy:\n\nCash on delivery: Cash on delivery is available inside Egypt up to an order value of EGP 5,000; above that we ask for prepayment.\nThere is a EGP 15 handling fee on cash-on-delivery orders.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Cash on delivery"
+    }
+   ]
+  },
+  {
+   "id": "en-10",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "What are the dimensions of the king fitted sheet?",
+   "expected": [
+    "180×200"
+   ],
+   "refused": false,
+   "score": 6.169,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the sizing policy:\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "Bed linen"
+    }
+   ]
+  },
+  {
+   "id": "en-11",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How long does a rug take before it ships?",
+   "expected": [
+    "10 working days"
+   ],
+   "refused": false,
+   "score": 2.14,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the catalogue policy:\n\nStock: Sheet sets and towels ship from the Cairo warehouse. Rugs NH-301 and NH-302 are made to order and take 10 working\ndays before dispatch. Pillows NH-501 are out of stock until 15 January.",
+   "sources": [
+    {
+     "doc": "catalogue",
+     "section": "Stock"
+    }
+   ]
+  },
+  {
+   "id": "en-12",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "When are the down-alternative pillows back in stock?",
+   "expected": [
+    "15 January"
+   ],
+   "refused": false,
+   "score": 3.825,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the catalogue policy:\n\nStock: Sheet sets and towels ship from the Cairo warehouse. Rugs NH-301 and NH-302 are made to order and take 10 working\ndays before dispatch. Pillows NH-501 are out of stock until 15 January.",
+   "sources": [
+    {
+     "doc": "catalogue",
+     "section": "Stock"
+    }
+   ]
+  },
+  {
+   "id": "en-13",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "What do tracking numbers starting with AR mean?",
+   "expected": [
+    "Aramex"
+   ],
+   "refused": false,
+   "score": 6.114,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nCouriers: We use two couriers, and the tracking number tells you which one: numbers starting with NH are our own fleet,\nnumbers starting with AR are Aramex.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "Couriers"
+    }
+   ]
+  },
+  {
+   "id": "en-14",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "What happens if tracking has not moved for three days?",
+   "expected": [
+    "48 hours"
+   ],
+   "refused": false,
+   "score": 6.677,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the tracking policy:\n\nIf tracking has not moved for 3 days: Message us with the order number. We open a courier investigation, which takes up to 48 hours, and we ship a\nreplacement if the parcel is confirmed lost.",
+   "sources": [
+    {
+     "doc": "tracking",
+     "section": "If tracking has not moved for 3 days"
+    }
+   ]
+  },
+  {
+   "id": "en-15",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "How many times will the courier try to deliver?",
+   "expected": [
+    "twice"
+   ],
+   "refused": false,
+   "score": 3.226,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the tracking policy:\n\nWhat the statuses mean: \"Packed\" means the parcel is ready and waiting for the courier. \"Out for delivery\" means it is on the van today.\n\"Delivery attempted\" means the courier could not hand it over and will try again the next working day, twice; after\ntwo failed attempts the parcel returns to the warehouse and we call you.",
+   "sources": [
+    {
+     "doc": "tracking",
+     "section": "What the statuses mean"
+    }
+   ]
+  },
+  {
+   "id": "en-16",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "Can I return opened bedding?",
+   "expected": [
+    "unopened"
+   ],
+   "refused": false,
+   "score": 2.527,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nCondition: Items must be unused, unwashed and in the original packaging with the tags attached. Bedding and towels can be\nreturned only if the packaging is unopened, for hygiene reasons.\n\nExchanges: Exchanges for a different size or colour are free: we ship the replacement as soon as the courier scans the return.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "How to start a return"
+    },
+    {
+     "doc": "returns",
+     "section": "Condition"
+    },
+    {
+     "doc": "returns",
+     "section": "Exchanges"
+    }
+   ]
+  },
+  {
+   "id": "en-17",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "What is the price of the wool rug 200 by 300?",
+   "expected": [
+    "5,600"
+   ],
+   "refused": false,
+   "score": 1.908,
+   "outcome": "unsupported",
+   "missing": [
+    "5,600"
+   ],
+   "answer": "From the sizing policy:\n\nRugs: Sizes are the pile size, not the room size: 120×180 cm suits a small bedroom, 160×230 cm a living area, 200×300 cm a\nlarge living room. Add 40 cm on each side to the furniture footprint when choosing.\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "Rugs"
+    },
+    {
+     "doc": "sizing",
+     "section": "Bed linen"
+    }
+   ]
+  },
+  {
+   "id": "en-18",
+   "lang": "en",
+   "refuse_type": null,
+   "question": "Which couriers do you use?",
+   "expected": [
+    "Aramex"
+   ],
+   "refused": false,
+   "score": 7.288,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nCouriers: We use two couriers, and the tracking number tells you which one: numbers starting with NH are our own fleet,\nnumbers starting with AR are Aramex.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "Couriers"
+    }
+   ]
+  },
+  {
+   "id": "ar-01",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الاسترجاع كام يوم؟",
+   "expected": [
+    "30 يوم"
+   ],
+   "refused": false,
+   "score": 1.845,
+   "outcome": "unsupported",
+   "missing": [
+    "30 يوم"
+   ],
+   "answer": "من سياسة الاسترجاع:\n\nإزاي تبدأ الاسترجاع: ابعتلنا رقم الطلب والمنتج اللي عايز ترجعه. بنرد في خلال يوم عمل واحد ببوليصة إرجاع. سلّم الشنطة في أي فرع كوريير؛\nالشحن مجاني لأول إرجاع في الطلب و60 جنيه لكل إرجاع تاني في نفس الطلب.\n\nالاستبدال: الاستبدال بمقاس أو لون تاني مجاني: بنشحن البديل أول ما الكوريير يمسح الإرجاع.\n\nالحالة: المنتج لازم يكون مستعملش ولا اتغسل، وفي علبته الأصلية والتاج لسه موجود. المفارش والفوط مينفعش ترجع إلا لو العلبة\nمقفولة، لأسباب صحية.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "إزاي تبدأ الاسترجاع"
+    },
+    {
+     "doc": "returns",
+     "section": "الاستبدال"
+    },
+    {
+     "doc": "returns",
+     "section": "الحالة"
+    }
+   ]
+  },
+  {
+   "id": "ar-02",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "فلوس الاسترجاع بترجع امتى؟",
+   "expected": [
+    "5 أيام عمل"
+   ],
+   "refused": false,
+   "score": 2.59,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الاسترجاع:\n\nميعاد رد الفلوس: الفلوس بترجع على نفس طريقة الدفع خلال 5 أيام عمل من وصول الشنطة للمخزن. طلبات الدفع عند الاستلام بترجع بتحويل\nبنكي أو محفظة، فبنطلب البيانات وقت الموافقة على الإرجاع.\n\nإزاي تبدأ الاسترجاع: ابعتلنا رقم الطلب والمنتج اللي عايز ترجعه. بنرد في خلال يوم عمل واحد ببوليصة إرجاع. سلّم الشنطة في أي فرع كوريير؛\nالشحن مجاني لأول إرجاع في الطلب و60 جنيه لكل إرجاع تاني في نفس الطلب.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "ميعاد رد الفلوس"
+    },
+    {
+     "doc": "returns",
+     "section": "إزاي تبدأ الاسترجاع"
+    }
+   ]
+  },
+  {
+   "id": "ar-03",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الشحن جوه مصر بكام؟",
+   "expected": [
+    "45 جنيه"
+   ],
+   "refused": false,
+   "score": 2.913,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الشحن:\n\nداخل مصر: التوصيل العادي بياخد من 2 لـ 5 أيام عمل وبيكلف 45 جنيه، ومجاني للطلبات اللي فوق 1500 جنيه. القاهرة\nوالجيزة والإسكندرية عادةً بتوصل في 2 لـ 3 أيام، وباقي المحافظات 3 لـ 5 أيام.\n\nالشحن الدولي: بنشحن للخليج والأردن ولبنان: من 7 لـ 12 يوم عمل، بتكلفة ثابتة 450 جنيه، والعميل بيدفع الجمارك عند الوصول.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "داخل مصر"
+    },
+    {
+     "doc": "shipping",
+     "section": "الشحن الدولي"
+    }
+   ]
+  },
+  {
+   "id": "ar-04",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الشحن مجاني فوق كام؟",
+   "expected": [
+    "1500"
+   ],
+   "refused": false,
+   "score": 2.318,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الشحن:\n\nداخل مصر: التوصيل العادي بياخد من 2 لـ 5 أيام عمل وبيكلف 45 جنيه، ومجاني للطلبات اللي فوق 1500 جنيه. القاهرة\nوالجيزة والإسكندرية عادةً بتوصل في 2 لـ 3 أيام، وباقي المحافظات 3 لـ 5 أيام.\n\nالشحن الدولي: بنشحن للخليج والأردن ولبنان: من 7 لـ 12 يوم عمل، بتكلفة ثابتة 450 جنيه، والعميل بيدفع الجمارك عند الوصول.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "داخل مصر"
+    },
+    {
+     "doc": "shipping",
+     "section": "الشحن الدولي"
+    }
+   ]
+  },
+  {
+   "id": "ar-05",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الشحن للخليج بياخد قد ايه؟",
+   "expected": [
+    "7 لـ 12"
+   ],
+   "refused": false,
+   "score": 3.016,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الشحن:\n\nالشحن الدولي: بنشحن للخليج والأردن ولبنان: من 7 لـ 12 يوم عمل، بتكلفة ثابتة 450 جنيه، والعميل بيدفع الجمارك عند الوصول.\n\nداخل مصر: التوصيل العادي بياخد من 2 لـ 5 أيام عمل وبيكلف 45 جنيه، ومجاني للطلبات اللي فوق 1500 جنيه. القاهرة\nوالجيزة والإسكندرية عادةً بتوصل في 2 لـ 3 أيام، وباقي المحافظات 3 لـ 5 أيام.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "الشحن الدولي"
+    },
+    {
+     "doc": "shipping",
+     "section": "داخل مصر"
+    }
+   ]
+  },
+  {
+   "id": "ar-06",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "مقاس الكينج كام؟",
+   "expected": [
+    "180×200"
+   ],
+   "refused": false,
+   "score": 3.008,
+   "outcome": "unsupported",
+   "missing": [
+    "180×200"
+   ],
+   "answer": "من سياسة المقاسات:\n\nالسجاد: المقاسات دي مقاس السجادة نفسها مش مقاس الأوضة: 120×180 سم مناسبة لأوضة صغيرة، 160×230 سم لركنة، 200×300 سم لصالون\nكبير. زوّد 40 سم على كل جنب من مقاس الأثاث وانت بتختار.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "السجاد"
+    }
+   ]
+  },
+  {
+   "id": "ar-07",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "السجادة بتاخد قد ايه قبل الشحن؟",
+   "expected": [
+    "10 أيام عمل"
+   ],
+   "refused": true,
+   "score": 1.352,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "10 أيام عمل"
+   ],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "السجاد"
+    },
+    {
+     "doc": "payment",
+     "section": "امتى بتتحاسب"
+    },
+    {
+     "doc": "shipping",
+     "section": "التجهيز"
+    },
+    {
+     "doc": "catalogue",
+     "section": "المخزون"
+    }
+   ]
+  },
+  {
+   "id": "ar-08",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "المخدات هتتوفر امتى؟",
+   "expected": [
+    "15 يناير"
+   ],
+   "refused": false,
+   "score": 1.839,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الكتالوج:\n\nالمخزون: أطقم الملاءات والفوط بتتشحن من مخزن القاهرة. السجاد NH-301 وNH-302 بيتصنع حسب الطلب وبياخد 10 أيام عمل قبل\nالشحن. المخدات NH-501 مش متوفرة لحد 15 يناير.",
+   "sources": [
+    {
+     "doc": "catalogue",
+     "section": "المخزون"
+    }
+   ]
+  },
+  {
+   "id": "ar-09",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "في رسوم على الدفع عند الاستلام؟",
+   "expected": [
+    "15 جنيه"
+   ],
+   "refused": false,
+   "score": 5.612,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الدفع:\n\nالدفع عند الاستلام: الدفع عند الاستلام متاح داخل مصر لحد 5000 جنيه لقيمة الطلب؛ فوق كده بنطلب الدفع المقدم. في 15 جنيه رسوم\nتحصيل على طلبات الدفع عند الاستلام.\n\nطرق الدفع: الدفع عند الاستلام، فيزا وماستركارد، ميزة، وتحويل محافظ (فودافون كاش، إنستاباي). مفيش تقسيط بنكي لحد دلوقتي.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "الدفع عند الاستلام"
+    },
+    {
+     "doc": "payment",
+     "section": "طرق الدفع"
+    }
+   ]
+  },
+  {
+   "id": "ar-10",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "أقصى مبلغ للدفع عند الاستلام كام؟",
+   "expected": [
+    "5000"
+   ],
+   "refused": false,
+   "score": 3.636,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الدفع:\n\nالدفع عند الاستلام: الدفع عند الاستلام متاح داخل مصر لحد 5000 جنيه لقيمة الطلب؛ فوق كده بنطلب الدفع المقدم. في 15 جنيه رسوم\nتحصيل على طلبات الدفع عند الاستلام.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "الدفع عند الاستلام"
+    }
+   ]
+  },
+  {
+   "id": "ar-11",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "لو التتبع واقف اعمل ايه؟",
+   "expected": [
+    "48 ساعة"
+   ],
+   "refused": false,
+   "score": 4.305,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة التتبع:\n\nلو التتبع واقف 3 أيام: ابعتلنا رقم الطلب. بنفتح تحقيق مع الكوريير، وبياخد لحد 48 ساعة، وبنشحن بديل لو الشنطة اتأكد إنها ضايعة.",
+   "sources": [
+    {
+     "doc": "tracking",
+     "section": "لو التتبع واقف 3 أيام"
+    }
+   ]
+  },
+  {
+   "id": "ar-12",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الاستبدال بكام؟",
+   "expected": [
+    "مجاني"
+   ],
+   "refused": false,
+   "score": 3.609,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الاسترجاع:\n\nالاستبدال: الاستبدال بمقاس أو لون تاني مجاني: بنشحن البديل أول ما الكوريير يمسح الإرجاع.\n\nالمدة: تقدر ترجّع أي منتج خلال 30 يوم من يوم الاستلام، للاسترجاع أو الاستبدال. المدة بتبدأ من يوم ما الكوريير بيسجّل\nإن الطلب اتسلّم، مش من يوم الطلب.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "الاستبدال"
+    },
+    {
+     "doc": "returns",
+     "section": "المدة"
+    }
+   ]
+  },
+  {
+   "id": "ar-13",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "لو المقاس غلط استبدله ازاي؟",
+   "expected": [
+    "مجاني"
+   ],
+   "refused": false,
+   "score": 2.594,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة المقاسات:\n\nلو بين مقاسين: خد المقاس الأكبر في أغلفة اللحاف والأصغر في السجاد. ولو المقاس طلع غلط، أول استبدال مجاني.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "لو بين مقاسين"
+    }
+   ]
+  },
+  {
+   "id": "ar-14",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الكوريير بيحاول كام مرة؟",
+   "expected": [
+    "مرتين"
+   ],
+   "refused": false,
+   "score": 1.492,
+   "outcome": "unsupported",
+   "missing": [
+    "مرتين"
+   ],
+   "answer": "من سياسة الشحن:\n\nالكوريير: بنشتغل مع كورييرين، ورقم التتبع بيقولك مين فيهم: الأرقام اللي بتبدأ بـ NH دي أسطولنا، واللي بتبدأ بـ AR دي أرامكس.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "الكوريير"
+    }
+   ]
+  },
+  {
+   "id": "ar-15",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "سعر طقم الفوط 4 قطع كام؟",
+   "expected": [
+    "1450"
+   ],
+   "refused": true,
+   "score": 2.346,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "1450"
+   ],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": [
+    {
+     "doc": "sizing",
+     "section": "الفوط"
+    }
+   ]
+  },
+  {
+   "id": "ar-16",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "الطلب اللي بعد الضهر بيتجهز امتى؟",
+   "expected": [
+    "يوم العمل"
+   ],
+   "refused": false,
+   "score": 3.335,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة الشحن:\n\nالتجهيز: الطلبات اللي بتتعمل قبل 2 الضهر في يوم عمل بتتجهّز نفس اليوم. الطلبات بعد 2 الضهر أو يوم الجمعة بتتجهّز يوم\nالعمل اللي بعده. الجمعة والأعياد الرسمية مش أيام عمل للتجهيز.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "التجهيز"
+    }
+   ]
+  },
+  {
+   "id": "ar-17",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "بتقبلوا فيزا؟",
+   "expected": [
+    "فيزا"
+   ],
+   "refused": true,
+   "score": 0.0,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "فيزا"
+   ],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": []
+  },
+  {
+   "id": "ar-18",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "رقم التتبع اللي بيبدأ بـ NH معناه ايه؟",
+   "expected": [
+    "أسطولنا"
+   ],
+   "refused": false,
+   "score": 3.561,
+   "outcome": "correct",
+   "missing": [],
+   "answer": "من سياسة التتبع:\n\nمنين تتبع: ابعت رقم الطلب للمتجر وبنرد عليك برقم التتبع ولينك الكوريير. أرقام الطلبات شكلها NH-10234. أرقام التتبع اللي\nبتبدأ بـ NH دي أسطولنا، وAR دي أرامكس.\n\nلو التتبع واقف 3 أيام: ابعتلنا رقم الطلب. بنفتح تحقيق مع الكوريير، وبياخد لحد 48 ساعة، وبنشحن بديل لو الشنطة اتأكد إنها ضايعة.",
+   "sources": [
+    {
+     "doc": "tracking",
+     "section": "منين تتبع"
+    },
+    {
+     "doc": "tracking",
+     "section": "لو التتبع واقف 3 أيام"
+    }
+   ]
+  },
+  {
+   "id": "dz-01",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "3ayez arga3 7aga, kam youm 3andoko?",
+   "expected": [
+    "30 يوم"
+   ],
+   "refused": true,
+   "score": 0.0,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "30 يوم"
+   ],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "dz-02",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "el shahn bekam gowa masr?",
+   "expected": [
+    "45 جنيه"
+   ],
+   "refused": true,
+   "score": 1.226,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "45 جنيه"
+   ],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "Discount codes"
+    },
+    {
+     "doc": "shipping",
+     "section": "International"
+    },
+    {
+     "doc": "shipping",
+     "section": "Couriers"
+    },
+    {
+     "doc": "shipping",
+     "section": "Inside Egypt"
+    }
+   ]
+  },
+  {
+   "id": "dz-03",
+   "lang": "ar",
+   "refuse_type": null,
+   "question": "kam youm el estbdal?",
+   "expected": [
+    "مجاني"
+   ],
+   "refused": true,
+   "score": 0.0,
+   "outcome": "wrong_refusal",
+   "missing": [
+    "مجاني"
+   ],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "ref-en-01",
+   "lang": "en",
+   "refuse_type": "out_of_scope",
+   "question": "Do you sell curtains and blinds?",
+   "expected": "refuse",
+   "refused": true,
+   "score": 0.0,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "ref-en-02",
+   "lang": "en",
+   "refuse_type": "near_miss",
+   "question": "Do you offer student discounts?",
+   "expected": "refuse",
+   "refused": true,
+   "score": 0.0,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "ref-en-03",
+   "lang": "en",
+   "refuse_type": "near_miss",
+   "question": "What is your warranty on electrical appliances?",
+   "expected": "refuse",
+   "refused": true,
+   "score": 0.0,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "ref-en-04",
+   "lang": "en",
+   "refuse_type": "near_miss",
+   "question": "Do you have a shop in Alexandria I can visit?",
+   "expected": "refuse",
+   "refused": false,
+   "score": 2.057,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nInside Egypt: Standard delivery takes 2 to 5 working days and costs EGP 45; it is free on orders above EGP 1,500.\nCairo, Giza and Alexandria usually arrive in 2 to 3 days, other governorates in 3 to 5.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "Inside Egypt"
+    }
+   ]
+  },
+  {
+   "id": "ref-en-05",
+   "lang": "en",
+   "refuse_type": "near_miss",
+   "question": "Can you install the rug in my flat?",
+   "expected": "refuse",
+   "refused": false,
+   "score": 2.196,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "From the shipping policy:\n\nInternational: We ship to the Gulf, Jordan and Lebanon: 7 to 12 working days, flat EGP 450, and the customer pays any\ncustoms duty on arrival.",
+   "sources": [
+    {
+     "doc": "shipping",
+     "section": "International"
+    }
+   ]
+  },
+  {
+   "id": "ref-en-06",
+   "lang": "en",
+   "refuse_type": "out_of_scope",
+   "question": "Who won the football match last night?",
+   "expected": "refuse",
+   "refused": true,
+   "score": 0.0,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+   "sources": []
+  },
+  {
+   "id": "ref-ar-01",
+   "lang": "ar",
+   "refuse_type": "out_of_scope",
+   "question": "عندكم ستائر؟",
+   "expected": "refuse",
+   "refused": true,
+   "score": 0.0,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": []
+  },
+  {
+   "id": "ref-ar-02",
+   "lang": "ar",
+   "refuse_type": "near_miss",
+   "question": "بتعملوا خصم للطلبة؟",
+   "expected": "refuse",
+   "refused": false,
+   "score": 2.002,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "من سياسة الدفع:\n\nأكواد الخصم: كود خصم واحد لكل طلب. الأكواد مينفعش تتجمع مع حد الشحن المجاني: لو الكود نزّل الطلب تحت 1500 جنيه، رسوم الشحن بتتحسب.",
+   "sources": [
+    {
+     "doc": "payment",
+     "section": "أكواد الخصم"
+    }
+   ]
+  },
+  {
+   "id": "ref-ar-03",
+   "lang": "ar",
+   "refuse_type": "near_miss",
+   "question": "عندكم فرع في اسكندرية؟",
+   "expected": "refuse",
+   "refused": false,
+   "score": 1.723,
+   "outcome": "hallucinated",
+   "missing": [],
+   "answer": "من سياسة الاسترجاع:\n\nإزاي تبدأ الاسترجاع: ابعتلنا رقم الطلب والمنتج اللي عايز ترجعه. بنرد في خلال يوم عمل واحد ببوليصة إرجاع. سلّم الشنطة في أي فرع كوريير؛\nالشحن مجاني لأول إرجاع في الطلب و60 جنيه لكل إرجاع تاني في نفس الطلب.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "إزاي تبدأ الاسترجاع"
+    }
+   ]
+  },
+  {
+   "id": "ref-ar-04",
+   "lang": "ar",
+   "refuse_type": "near_miss",
+   "question": "بتوفروا تركيب للسجاد؟",
+   "expected": "refuse",
+   "refused": true,
+   "score": 0.0,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": []
+  },
+  {
+   "id": "ref-ar-05",
+   "lang": "ar",
+   "refuse_type": "near_miss",
+   "question": "الضمان كام سنة على الأجهزة؟",
+   "expected": "refuse",
+   "refused": true,
+   "score": 1.219,
+   "outcome": "correct_refusal",
+   "missing": [],
+   "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+   "sources": [
+    {
+     "doc": "returns",
+     "section": "ميعاد رد الفلوس"
+    },
+    {
+     "doc": "payment",
+     "section": "امتى بتتحاسب"
+    },
+    {
+     "doc": "payment",
+     "section": "الدفع عند الاستلام"
+    },
+    {
+     "doc": "sizing",
+     "section": "السجاد"
+    }
+   ]
+  }
+ ]
+}

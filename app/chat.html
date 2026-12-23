@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour Home support assistant (demo)</title>
+<style>
+  :root { --bg:#0f1419; --card:#161d24; --line:#243039; --ink:#eef2f6; --muted:#93a4b4; --accent:#5cc8a1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:22px 16px 40px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  p.note { color:var(--muted); font-size:12.5px; margin:0 0 16px; }
+  #log { display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+  .msg { padding:10px 13px; border-radius:12px; max-width:88%; font-size:14px; line-height:1.5; white-space:pre-wrap; }
+  .user { align-self:flex-end; background:#22303b; }
+  .bot { align-self:flex-start; background:var(--card); border:1px solid var(--line); }
+  .bot.refused { border-color:#6b4a3a; }
+  .meta { font-size:11px; color:var(--muted); margin-top:6px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; background:#0c1218; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:14px; }
+  button { background:var(--accent); color:#08120e; border:0; border-radius:10px; padding:11px 16px; font:inherit; font-weight:600; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .chips button { background:#1b242c; color:var(--ink); font-weight:400; font-size:12.5px; padding:7px 10px; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Nour Home support assistant</h1>
+  <p class="note">Demo shop. Answers only from the shop's own documents, in English or Egyptian Arabic. If the
+     documents do not answer, it says so instead of guessing.</p>
+  <div class="chips" id="chips"></div>
+  <div id="log"></div>
+  <form id="form">
+    <input id="q" type="text" placeholder="Ask about returns, shipping, sizes, payment or tracking" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script>
+const SAMPLES = ["How long do I have to return an item?", "الشحن جوه مصر بكام؟", "kam youm el estbdal?",
+                 "Do you sell curtains?"];
+const log = document.getElementById("log");
+const chips = document.getElementById("chips");
+for (const s of SAMPLES) {
+  const b = document.createElement("button");
+  b.textContent = s;
+  b.onclick = () => ask(s);
+  chips.appendChild(b);
+}
+function bubble(text, cls, meta) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;
+  if (meta) {
+    const m = document.createElement("div");
+    m.className = "meta";
+    m.textContent = meta;
+    d.appendChild(m);
+  }
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+async function ask(question) {
+  bubble(question, "user");
+  try {
+    const res = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                     body: JSON.stringify({ question }) });
+    const data = await res.json();
+    const meta = data.refused ? "no answer in the documents" :
+      "source: " + data.sources.map(s => s.doc + " / " + s.section).join(", ");
+    bubble(data.answer, "bot" + (data.refused ? " refused" : ""), meta);
+  } catch (e) {
+    bubble("The local server is not running. Start it with python3 app/server.py", "bot refused");
+  }
+}
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  const input = document.getElementById("q");
+  const v = input.value.trim();
+  if (!v) return;
+  input.value = "";
+  ask(v);
+};
+</script>
+</body>
+</html>

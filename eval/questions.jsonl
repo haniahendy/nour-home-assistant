@@ -1,0 +1,50 @@
+{"id":"en-01","lang":"en","question":"How long do I have to return an item?","facts":["30 days"]}
+{"id":"en-02","lang":"en","question":"How much does return shipping cost after the first return?","facts":["EGP 60"]}
+{"id":"en-03","lang":"en","question":"How long does a refund take to come back?","facts":["5 working days"]}
+{"id":"en-04","lang":"en","question":"How much is standard delivery inside Egypt?","facts":["EGP 45"]}
+{"id":"en-05","lang":"en","question":"When is shipping free?","facts":["1,500"]}
+{"id":"en-06","lang":"en","question":"How long does delivery to the Gulf take?","facts":["7 to 12"]}
+{"id":"en-07","lang":"en","question":"What time do I need to order to get same-day dispatch?","facts":["2 pm"]}
+{"id":"en-08","lang":"en","question":"Can I pay cash on delivery for a 6,000 pound order?","facts":["5,000"]}
+{"id":"en-09","lang":"en","question":"Is there a fee for cash on delivery?","facts":["EGP 15"]}
+{"id":"en-10","lang":"en","question":"What are the dimensions of the king fitted sheet?","facts":["180×200"]}
+{"id":"en-11","lang":"en","question":"How long does a rug take before it ships?","facts":["10 working days"]}
+{"id":"en-12","lang":"en","question":"When are the down-alternative pillows back in stock?","facts":["15 January"]}
+{"id":"en-13","lang":"en","question":"What do tracking numbers starting with AR mean?","facts":["Aramex"]}
+{"id":"en-14","lang":"en","question":"What happens if tracking has not moved for three days?","facts":["48 hours"]}
+{"id":"en-15","lang":"en","question":"How many times will the courier try to deliver?","facts":["twice"]}
+{"id":"en-16","lang":"en","question":"Can I return opened bedding?","facts":["unopened"]}
+{"id":"en-17","lang":"en","question":"What is the price of the wool rug 200 by 300?","facts":["5,600"]}
+{"id":"en-18","lang":"en","question":"Which couriers do you use?","facts":["Aramex"]}
+{"id":"ar-01","lang":"ar","question":"الاسترجاع كام يوم؟","facts":["30 يوم"]}
+{"id":"ar-02","lang":"ar","question":"فلوس الاسترجاع بترجع امتى؟","facts":["5 أيام عمل"]}
+{"id":"ar-03","lang":"ar","question":"الشحن جوه مصر بكام؟","facts":["45 جنيه"]}
+{"id":"ar-04","lang":"ar","question":"الشحن مجاني فوق كام؟","facts":["1500"]}
+{"id":"ar-05","lang":"ar","question":"الشحن للخليج بياخد قد ايه؟","facts":["7 لـ 12"]}
+{"id":"ar-06","lang":"ar","question":"مقاس الكينج كام؟","facts":["180×200"]}
+{"id":"ar-07","lang":"ar","question":"السجادة بتاخد قد ايه قبل الشحن؟","facts":["10 أيام عمل"]}
+{"id":"ar-08","lang":"ar","question":"المخدات هتتوفر امتى؟","facts":["15 يناير"]}
+{"id":"ar-09","lang":"ar","question":"في رسوم على الدفع عند الاستلام؟","facts":["15 جنيه"]}
+{"id":"ar-10","lang":"ar","question":"أقصى مبلغ للدفع عند الاستلام كام؟","facts":["5000"]}
+{"id":"ar-11","lang":"ar","question":"لو التتبع واقف اعمل ايه؟","facts":["48 ساعة"]}
+{"id":"ar-12","lang":"ar","question":"الاستبدال بكام؟","facts":["مجاني"]}
+{"id":"ar-13","lang":"ar","question":"لو المقاس غلط استبدله ازاي؟","facts":["مجاني"]}
+{"id":"ar-14","lang":"ar","question":"الكوريير بيحاول كام مرة؟","facts":["مرتين"]}
+{"id":"ar-15","lang":"ar","question":"سعر طقم الفوط 4 قطع كام؟","facts":["1450"]}
+{"id":"ar-16","lang":"ar","question":"الطلب اللي بعد الضهر بيتجهز امتى؟","facts":["يوم العمل"]}
+{"id":"ar-17","lang":"ar","question":"بتقبلوا فيزا؟","facts":["فيزا"]}
+{"id":"ar-18","lang":"ar","question":"رقم التتبع اللي بيبدأ بـ NH معناه ايه؟","facts":["أسطولنا"]}
+{"id":"dz-01","lang":"ar","question":"3ayez arga3 7aga, kam youm 3andoko?","facts":["30 يوم"]}
+{"id":"dz-02","lang":"ar","question":"el shahn bekam gowa masr?","facts":["45 جنيه"]}
+{"id":"dz-03","lang":"ar","question":"kam youm el estbdal?","facts":["مجاني"]}
+{"id":"ref-en-01","refuse_type":"out_of_scope","lang":"en","question":"Do you sell curtains and blinds?","refuse":true}
+{"id":"ref-en-02","refuse_type":"near_miss","lang":"en","question":"Do you offer student discounts?","refuse":true}
+{"id":"ref-en-03","refuse_type":"near_miss","lang":"en","question":"What is your warranty on electrical appliances?","refuse":true}
+{"id":"ref-en-04","refuse_type":"near_miss","lang":"en","question":"Do you have a shop in Alexandria I can visit?","refuse":true}
+{"id":"ref-en-05","refuse_type":"near_miss","lang":"en","question":"Can you install the rug in my flat?","refuse":true}
+{"id":"ref-en-06","refuse_type":"out_of_scope","lang":"en","question":"Who won the football match last night?","refuse":true}
+{"id":"ref-ar-01","refuse_type":"out_of_scope","lang":"ar","question":"عندكم ستائر؟","refuse":true}
+{"id":"ref-ar-02","refuse_type":"near_miss","lang":"ar","question":"بتعملوا خصم للطلبة؟","refuse":true}
+{"id":"ref-ar-03","refuse_type":"near_miss","lang":"ar","question":"عندكم فرع في اسكندرية؟","refuse":true}
+{"id":"ref-ar-04","refuse_type":"near_miss","lang":"ar","question":"بتوفروا تركيب للسجاد؟","refuse":true}
+{"id":"ref-ar-05","refuse_type":"near_miss","lang":"ar","question":"الضمان كام سنة على الأجهزة؟","refuse":true}

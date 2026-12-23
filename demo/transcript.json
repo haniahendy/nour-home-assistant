@@ -1,0 +1,159 @@
+[
+ {
+  "lang": "en",
+  "question": "How long do I have to return an item?",
+  "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nWindow: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the\ncourier marks the parcel delivered, not the day you ordered.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "returns",
+    "section": "How to start a return"
+   },
+   {
+    "doc": "returns",
+    "section": "Window"
+   }
+  ],
+  "score": 3.268
+ },
+ {
+  "lang": "en",
+  "question": "It arrived on 12 December.",
+  "answer": "From the shipping policy:\n\nInternational: We ship to the Gulf, Jordan and Lebanon: 7 to 12 working days, flat EGP 450, and the customer pays any\ncustoms duty on arrival.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "shipping",
+    "section": "International"
+   }
+  ],
+  "score": 1.866
+ },
+ {
+  "lang": "ar",
+  "question": "الاسترجاع بياخد كام يوم لحد ما الفلوس ترجع؟",
+  "answer": "من سياسة الاسترجاع:\n\nالمدة: تقدر ترجّع أي منتج خلال 30 يوم من يوم الاستلام، للاسترجاع أو الاستبدال. المدة بتبدأ من يوم ما الكوريير بيسجّل\nإن الطلب اتسلّم، مش من يوم الطلب.\n\nميعاد رد الفلوس: الفلوس بترجع على نفس طريقة الدفع خلال 5 أيام عمل من وصول الشنطة للمخزن. طلبات الدفع عند الاستلام بترجع بتحويل\nبنكي أو محفظة، فبنطلب البيانات وقت الموافقة على الإرجاع.\n\nالاستبدال: الاستبدال بمقاس أو لون تاني مجاني: بنشحن البديل أول ما الكوريير يمسح الإرجاع.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "returns",
+    "section": "المدة"
+   },
+   {
+    "doc": "returns",
+    "section": "ميعاد رد الفلوس"
+   },
+   {
+    "doc": "returns",
+    "section": "الاستبدال"
+   }
+  ],
+  "score": 2.914
+ },
+ {
+  "lang": "ar",
+  "question": "الشحن للخليج بكام وبياخد قد ايه؟",
+  "answer": "من سياسة الشحن:\n\nالشحن الدولي: بنشحن للخليج والأردن ولبنان: من 7 لـ 12 يوم عمل، بتكلفة ثابتة 450 جنيه، والعميل بيدفع الجمارك عند الوصول.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "shipping",
+    "section": "الشحن الدولي"
+   }
+  ],
+  "score": 2.753
+ },
+ {
+  "lang": "en",
+  "question": "What size duvet cover do I need for a king bed?",
+  "answer": "From the sizing policy:\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "sizing",
+    "section": "Bed linen"
+   }
+  ],
+  "score": 6.789
+ },
+ {
+  "lang": "en",
+  "question": "Can I pay cash on delivery?",
+  "answer": "From the payment policy:\n\nWays to pay: Cash on delivery, Visa and Mastercard, Meeza, and wallet transfers (Vodafone Cash, InstaPay). We do not take\nbank instalments yet.\n\nCash on delivery: Cash on delivery is available inside Egypt up to an order value of EGP 5,000; above that we ask for prepayment.\nThere is a EGP 15 handling fee on cash-on-delivery orders.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "payment",
+    "section": "Ways to pay"
+   },
+   {
+    "doc": "payment",
+    "section": "Cash on delivery"
+   }
+  ],
+  "score": 6.417
+ },
+ {
+  "lang": "ar",
+  "question": "kam youm el estbdal w law el ma2as ghalat?",
+  "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+  "refused": true,
+  "sources": [],
+  "score": 0.0
+ },
+ {
+  "lang": "en",
+  "question": "My tracking has not moved for four days, what do I do?",
+  "answer": "From the tracking policy:\n\nIf tracking has not moved for 3 days: Message us with the order number. We open a courier investigation, which takes up to 48 hours, and we ship a\nreplacement if the parcel is confirmed lost.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "tracking",
+    "section": "If tracking has not moved for 3 days"
+   }
+  ],
+  "score": 7.212
+ },
+ {
+  "lang": "ar",
+  "question": "عندكم ستائر؟",
+  "answer": "المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.",
+  "refused": true,
+  "sources": [],
+  "score": 0.0
+ },
+ {
+  "lang": "en",
+  "question": "Do you offer student discounts?",
+  "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+  "refused": true,
+  "sources": [],
+  "score": 0.0
+ },
+ {
+  "lang": "en",
+  "question": "What is the price of the towel set of four?",
+  "answer": "From the sizing policy:\n\nTowels: Bath towel 70×140 cm. Hand towel 50×90 cm. Face towel 30×50 cm.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "sizing",
+    "section": "Towels"
+   }
+  ],
+  "score": 2.978
+ },
+ {
+  "lang": "ar",
+  "question": "المخدات هتتوفر امتى؟",
+  "answer": "من سياسة الكتالوج:\n\nالمخزون: أطقم الملاءات والفوط بتتشحن من مخزن القاهرة. السجاد NH-301 وNH-302 بيتصنع حسب الطلب وبياخد 10 أيام عمل قبل\nالشحن. المخدات NH-501 مش متوفرة لحد 15 يناير.",
+  "refused": false,
+  "sources": [
+   {
+    "doc": "catalogue",
+    "section": "المخزون"
+   }
+  ],
+  "score": 1.839
+ }
+]

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour Home support assistant - saved session</title>
+<style>
+  :root { --bg:#0f1419; --card:#161d24; --line:#243039; --ink:#eef2f6; --muted:#93a4b4; --accent:#5cc8a1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:22px 16px 50px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  p.note { color:var(--muted); font-size:12.5px; margin:0 0 6px; }
+  .banner { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:10px 12px;
+             font-size:12.5px; color:var(--muted); margin:14px 0 18px; }
+  .msg { padding:10px 13px; border-radius:12px; max-width:88%; font-size:14px; line-height:1.55; margin-bottom:10px; }
+  .user { margin-left:auto; background:#22303b; }
+  .bot { background:var(--card); border:1px solid var(--line); }
+  .bot.refused { border-color:#6b4a3a; }
+  .meta { font-size:11px; color:var(--muted); margin-top:6px; }
+  footer { color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:26px; padding-top:12px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Nour Home support assistant</h1>
+  <p class="note">A saved session, not a live model: every answer below was produced by the retrieval code in
+     <code>src/</code> against the shop documents in <code>docs/</code>.</p>
+  <div class="banner">Demo shop. The products, policies and order numbers are invented for this sample. Nothing here
+     is a real shop's policy.</div>
+  <div class="msg user" dir="ltr">How long do I have to return an item?</div>
+<div class="msg bot" dir="ltr">From the returns policy:<br><br>How to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a<br>return label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and<br>EGP 60 for each further return in the same order.<br><br>Window: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the<br>courier marks the parcel delivered, not the day you ordered.<div class="meta">source: returns / How to start a return, returns / Window</div></div>
+<div class="msg user" dir="ltr">It arrived on 12 December.</div>
+<div class="msg bot" dir="ltr">From the shipping policy:<br><br>International: We ship to the Gulf, Jordan and Lebanon: 7 to 12 working days, flat EGP 450, and the customer pays any<br>customs duty on arrival.<div class="meta">source: shipping / International</div></div>
+<div class="msg user" dir="rtl">الاسترجاع بياخد كام يوم لحد ما الفلوس ترجع؟</div>
+<div class="msg bot" dir="rtl">من سياسة الاسترجاع:<br><br>المدة: تقدر ترجّع أي منتج خلال 30 يوم من يوم الاستلام، للاسترجاع أو الاستبدال. المدة بتبدأ من يوم ما الكوريير بيسجّل<br>إن الطلب اتسلّم، مش من يوم الطلب.<br><br>ميعاد رد الفلوس: الفلوس بترجع على نفس طريقة الدفع خلال 5 أيام عمل من وصول الشنطة للمخزن. طلبات الدفع عند الاستلام بترجع بتحويل<br>بنكي أو محفظة، فبنطلب البيانات وقت الموافقة على الإرجاع.<br><br>الاستبدال: الاستبدال بمقاس أو لون تاني مجاني: بنشحن البديل أول ما الكوريير يمسح الإرجاع.<div class="meta">source: returns / المدة, returns / ميعاد رد الفلوس, returns / الاستبدال</div></div>
+<div class="msg user" dir="rtl">الشحن للخليج بكام وبياخد قد ايه؟</div>
+<div class="msg bot" dir="rtl">من سياسة الشحن:<br><br>الشحن الدولي: بنشحن للخليج والأردن ولبنان: من 7 لـ 12 يوم عمل، بتكلفة ثابتة 450 جنيه، والعميل بيدفع الجمارك عند الوصول.<div class="meta">source: shipping / الشحن الدولي</div></div>
+<div class="msg user" dir="ltr">What size duvet cover do I need for a king bed?</div>
+<div class="msg bot" dir="ltr">From the sizing policy:<br><br>Bed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.<br>Double: fitted sheet 140×200 cm, duvet cover 200×220 cm.<br>King: fitted sheet 180×200 cm, duvet cover 240×220 cm.<div class="meta">source: sizing / Bed linen</div></div>
+<div class="msg user" dir="ltr">Can I pay cash on delivery?</div>
+<div class="msg bot" dir="ltr">From the payment policy:<br><br>Ways to pay: Cash on delivery, Visa and Mastercard, Meeza, and wallet transfers (Vodafone Cash, InstaPay). We do not take<br>bank instalments yet.<br><br>Cash on delivery: Cash on delivery is available inside Egypt up to an order value of EGP 5,000; above that we ask for prepayment.<br>There is a EGP 15 handling fee on cash-on-delivery orders.<div class="meta">source: payment / Ways to pay, payment / Cash on delivery</div></div>
+<div class="msg user" dir="rtl">kam youm el estbdal w law el ma2as ghalat?</div>
+<div class="msg bot refused" dir="rtl">The shop&#x27;s documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.<div class="meta">no answer in the documents</div></div>
+<div class="msg user" dir="ltr">My tracking has not moved for four days, what do I do?</div>
+<div class="msg bot" dir="ltr">From the tracking policy:<br><br>If tracking has not moved for 3 days: Message us with the order number. We open a courier investigation, which takes up to 48 hours, and we ship a<br>replacement if the parcel is confirmed lost.<div class="meta">source: tracking / If tracking has not moved for 3 days</div></div>
+<div class="msg user" dir="rtl">عندكم ستائر؟</div>
+<div class="msg bot refused" dir="rtl">المستندات اللي عندي مابتجاوبش على السؤال ده. أقدر أساعدك في الاسترجاع والشحن والمقاسات والدفع وتتبع الطلب والكتالوج، وأي حاجة تانية الأفضل تبعت للمتجر مباشرة.<div class="meta">no answer in the documents</div></div>
+<div class="msg user" dir="ltr">Do you offer student discounts?</div>
+<div class="msg bot refused" dir="ltr">The shop&#x27;s documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.<div class="meta">no answer in the documents</div></div>
+<div class="msg user" dir="ltr">What is the price of the towel set of four?</div>
+<div class="msg bot" dir="ltr">From the sizing policy:<br><br>Towels: Bath towel 70×140 cm. Hand towel 50×90 cm. Face towel 30×50 cm.<div class="meta">source: sizing / Towels</div></div>
+<div class="msg user" dir="rtl">المخدات هتتوفر امتى؟</div>
+<div class="msg bot" dir="rtl">من سياسة الكتالوج:<br><br>المخزون: أطقم الملاءات والفوط بتتشحن من مخزن القاهرة. السجاد NH-301 وNH-302 بيتصنع حسب الطلب وبياخد 10 أيام عمل قبل<br>الشحن. المخدات NH-501 مش متوفرة لحد 15 يناير.<div class="meta">source: catalogue / المخزون</div></div>
+  <footer>Evaluation: answer accuracy 71.8%,
+     refusal correctness 63.6%,
+     hallucination rate 36.4%
+     on 50 questions. Code MIT. Run it locally with <code>python3 app/server.py</code>.</footer>
+</div>
+</body>
+</html>

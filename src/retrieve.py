@@ -1,0 +1,77 @@
+"""Chunk the shop documents and rank chunks with BM25. Pure standard library."""
+import math
+import pathlib
+import re
+from collections import Counter
+
+from text import is_arabic, tokens
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+K1, B = 1.4, 0.75
+
+
+def load_chunks():
+    chunks = []
+    for path in sorted(DOCS.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        english, _, arabic = text.partition("\n---\n")
+        for part, lang in ((english, "en"), (arabic, "ar")):
+            if not part.strip():
+                continue
+            title = ""
+            section = ""
+            body = []
+            for line in part.splitlines():
+                if line.startswith("# "):
+                    title = line[2:].strip()
+                elif line.startswith("## "):
+                    if section and body:
+                        chunks.append(_chunk(path.stem, title, section, "\n".join(body), lang))
+                    section, body = line[3:].strip(), []
+                elif line.strip():
+                    body.append(line.strip())
+            if section and body:
+                chunks.append(_chunk(path.stem, title, section, "\n".join(body), lang))
+    return chunks
+
+
+def _chunk(doc, title, section, body, lang):
+    clean = re.sub(r"\*\*", "", body)
+    return {"doc": doc, "title": title, "section": section, "text": clean, "lang": lang,
+            "tokens": tokens(section + " " + section + " " + title + " " + clean)}
+
+
+class Index:
+    def __init__(self, chunks=None):
+        self.chunks = chunks if chunks is not None else load_chunks()
+        self.df = Counter()
+        for c in self.chunks:
+            self.df.update(set(c["tokens"]))
+        self.n = len(self.chunks)
+        self.avgdl = sum(len(c["tokens"]) for c in self.chunks) / max(self.n, 1)
+        self.tf = [Counter(c["tokens"]) for c in self.chunks]
+
+    def idf(self, term):
+        return math.log(1 + (self.n - self.df[term] + 0.5) / (self.df[term] + 0.5))
+
+    def search(self, query, k=3, lang=None):
+        q = tokens(query)
+        if not q:
+            return []
+        scored = []
+        for i, chunk in enumerate(self.chunks):
+            if lang and chunk["lang"] != lang:
+                continue
+            score = 0.0
+            dl = len(chunk["tokens"]) or 1
+            for term in q:
+                f = self.tf[i].get(term, 0)
+                if not f:
+                    continue
+                idf = self.idf(term)
+                score += idf * (f * (K1 + 1)) / (f + K1 * (1 - B + B * dl / self.avgdl))
+            if score > 0:
+                scored.append((score / math.sqrt(len(q)), chunk))
+        scored.sort(key=lambda s: -s[0])
+        return scored[:k]
