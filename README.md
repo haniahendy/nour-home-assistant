@@ -11,8 +11,10 @@ Saved session, visible without installing anything: **https://haniahendy.github.
 - Retrieves from six policy documents (returns, shipping, sizes, payment, tracking, catalogue), each written in
   English and Arabic, using **BM25 and a dense multilingual retriever fused with reciprocal rank fusion**, so a
   question phrased differently from the document can still land on it.
-- Answers **extractively**: it returns the passage that answers the question, with its section as the source. It never
-  generates new sentences, so it cannot state a fact that is not in the documents.
+- Answers **only from the shop's documents and cites the passage** it used, with its section and page. It does not
+  generate new sentences, so every quoted sentence is the shop's own wording. That is not the same as being right:
+  quoting a passage does not make the passage relevant, and the evaluation below records the questions it still
+  answers wrongly and the refusals it still misses.
 - Refuses in the question's language when nothing relevant is retrieved, or when the retrieved passage covers too
   little of the question.
 - Handles Egyptian dialect and Arabizi questions through a small word bridge (`3ayez arga3`, `kam youm`, `el shahn

@@ -47,6 +47,8 @@ def main():
                        f'<div class="meta">{html.escape(meta)}</div></div>')
 
     HELD = json.loads((ROOT / "eval" / "report_heldout.json").read_text())
+    DENSE = json.loads((ROOT / "eval" / "report_heldout_dense.json").read_text())
+    TUNED = json.loads((ROOT / "eval" / "report.json").read_text())
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -68,6 +70,9 @@ def main():
   .bot.refused {{ border-color:#6b4a3a; }}
   .meta {{ font-size:11px; color:var(--muted); margin-top:6px; }}
   footer {{ color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:26px; padding-top:12px; }}
+  table.eval {{ border-collapse:collapse; font-size:11.5px; margin-bottom:8px; }}
+  table.eval th, table.eval td {{ border:1px solid var(--line); padding:4px 7px; text-align:left; }}
+  table.eval th {{ color:var(--ink); font-weight:600; }}
   a {{ color:var(--accent); }}
 </style>
 </head>
@@ -75,14 +80,27 @@ def main():
 <div class="wrap">
   <h1>Nour Home support assistant</h1>
   <p class="note">A saved session, not a live model: every answer below was produced by the retrieval code in
-     <code>src/</code> against the shop documents in <code>docs/</code>.</p>
+     <code>src/</code> against the shop documents in <code>docs/</code>. The assistant answers only from those
+     documents and cites the passage it used. That does not make it right: it still answers some questions with a
+     passage that shares the words but not the meaning, and it still misses some refusals. The numbers below are the
+     measure of that.</p>
   <div class="banner">Demo shop. The products, policies and order numbers are invented for this sample. Nothing here
      is a real shop's policy.</div>
   {chr(10).join(bubbles)}
-  <footer>Held-out evaluation: answer accuracy {HELD["answer_accuracy"]:.1%},
-     refusal correctness {HELD["refusal_correctness"]:.1%},
-     hallucination rate {HELD["hallucination_rate"]:.1%} on {HELD["items"]} questions written after the fixes.
-     Code MIT. Run it locally with <code>python3 app/server.py</code>.</footer>
+  <footer>
+    <table class="eval">
+      <tr><th>Build</th><th>Questions</th><th>Answer accuracy</th><th>Refusal correctness</th><th>Hallucination</th></tr>
+      <tr><td>BM25 only</td><td>{HELD["items"]} held-out</td><td>{HELD["answer_accuracy"]:.1%}</td>
+          <td>{HELD["refusal_correctness"]:.1%}</td><td>{HELD["hallucination_rate"]:.1%}</td></tr>
+      <tr><td>BM25 + dense (fused)</td><td>{DENSE["items"]} held-out</td><td>{DENSE["answer_accuracy"]:.1%}</td>
+          <td>{DENSE["refusal_correctness"]:.1%}</td><td>{DENSE["hallucination_rate"]:.1%}</td></tr>
+      <tr><td>BM25 + dense (fused)</td><td>{TUNED["items"]} tuned, not out of sample</td>
+          <td>{TUNED["answer_accuracy"]:.1%}</td><td>{TUNED["refusal_correctness"]:.1%}</td>
+          <td>{TUNED["hallucination_rate"]:.1%}</td></tr>
+    </table>
+    <p>Each row is a different build on a different question set; the tuned row is shown only for completeness and is
+    not out of sample. Code MIT. Run it locally with <code>python3 app/server.py</code>.</p>
+  </footer>
 </div>
 </body>
 </html>

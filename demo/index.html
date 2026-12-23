@@ -19,6 +19,9 @@
   .bot.refused { border-color:#6b4a3a; }
   .meta { font-size:11px; color:var(--muted); margin-top:6px; }
   footer { color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:26px; padding-top:12px; }
+  table.eval { border-collapse:collapse; font-size:11.5px; margin-bottom:8px; }
+  table.eval th, table.eval td { border:1px solid var(--line); padding:4px 7px; text-align:left; }
+  table.eval th { color:var(--ink); font-weight:600; }
   a { color:var(--accent); }
 </style>
 </head>
@@ -26,7 +29,10 @@
 <div class="wrap">
   <h1>Nour Home support assistant</h1>
   <p class="note">A saved session, not a live model: every answer below was produced by the retrieval code in
-     <code>src/</code> against the shop documents in <code>docs/</code>.</p>
+     <code>src/</code> against the shop documents in <code>docs/</code>. The assistant answers only from those
+     documents and cites the passage it used. That does not make it right: it still answers some questions with a
+     passage that shares the words but not the meaning, and it still misses some refusals. The numbers below are the
+     measure of that.</p>
   <div class="banner">Demo shop. The products, policies and order numbers are invented for this sample. Nothing here
      is a real shop's policy.</div>
   <div class="msg user" dir="ltr">How long do I have to return an item?</div>
@@ -53,10 +59,20 @@
 <div class="msg bot refused" dir="ltr">The shop&#x27;s documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.<div class="meta">no answer in the documents</div></div>
 <div class="msg user" dir="rtl">المخدات هتتوفر امتى؟</div>
 <div class="msg bot" dir="rtl">من سياسة الكتالوج:<br><br>المخزون: أطقم الملاءات والفوط بتتشحن من مخزن القاهرة. السجاد NH-301 وNH-302 بيتصنع حسب الطلب وبياخد 10 أيام عمل قبل<br>الشحن. المخدات NH-501 مش متوفرة لحد 15 يناير.<div class="meta">source: catalogue / المخزون</div></div>
-  <footer>Held-out evaluation: answer accuracy 64.7%,
-     refusal correctness 62.5%,
-     hallucination rate 37.5% on 42 questions written after the fixes.
-     Code MIT. Run it locally with <code>python3 app/server.py</code>.</footer>
+  <footer>
+    <table class="eval">
+      <tr><th>Build</th><th>Questions</th><th>Answer accuracy</th><th>Refusal correctness</th><th>Hallucination</th></tr>
+      <tr><td>BM25 only</td><td>42 held-out</td><td>64.7%</td>
+          <td>62.5%</td><td>37.5%</td></tr>
+      <tr><td>BM25 + dense (fused)</td><td>42 held-out</td><td>61.8%</td>
+          <td>75.0%</td><td>25.0%</td></tr>
+      <tr><td>BM25 + dense (fused)</td><td>50 tuned, not out of sample</td>
+          <td>76.9%</td><td>72.7%</td>
+          <td>27.3%</td></tr>
+    </table>
+    <p>Each row is a different build on a different question set; the tuned row is shown only for completeness and is
+    not out of sample. Code MIT. Run it locally with <code>python3 app/server.py</code>.</p>
+  </footer>
 </div>
 </body>
 </html>
