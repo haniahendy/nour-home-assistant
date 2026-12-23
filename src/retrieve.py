@@ -4,7 +4,7 @@ import pathlib
 import re
 from collections import Counter
 
-from text import is_arabic, tokens
+from text import expand, is_arabic, tokens
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -66,11 +66,15 @@ class Index:
             score = 0.0
             dl = len(chunk["tokens"]) or 1
             for term in q:
-                f = self.tf[i].get(term, 0)
-                if not f:
-                    continue
-                idf = self.idf(term)
-                score += idf * (f * (K1 + 1)) / (f + K1 * (1 - B + B * dl / self.avgdl))
+                variants = expand(term)
+                best = 0.0
+                for v in variants:
+                    f = self.tf[i].get(v, 0)
+                    if not f:
+                        continue
+                    idf = self.idf(v)
+                    best = max(best, idf * (f * (K1 + 1)) / (f + K1 * (1 - B + B * dl / self.avgdl)))
+                score += best
             if score > 0:
                 scored.append((score / math.sqrt(len(q)), chunk))
         scored.sort(key=lambda s: -s[0])

@@ -2,7 +2,7 @@
  {
   "lang": "en",
   "question": "How long do I have to return an item?",
-  "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nWindow: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the\ncourier marks the parcel delivered, not the day you ordered.",
+  "answer": "From the returns policy:\n\nHow to start a return: Message the shop with your order number and the item you want to return. We reply within one working day with a\nreturn label. Drop the parcel at any courier branch; the return shipping is free for the first return per order and\nEGP 60 for each further return in the same order.\n\nWindow: You can return any item within 30 days of delivery for a refund or exchange. The 30 days start on the day the\ncourier marks the parcel delivered, not the day you ordered.\n\nCondition: Items must be unused, unwashed and in the original packaging with the tags attached. Bedding and towels can be\nreturned only if the packaging is unopened, for hygiene reasons.",
   "refused": false,
   "sources": [
    {
@@ -12,43 +12,47 @@
    {
     "doc": "returns",
     "section": "Window"
+   },
+   {
+    "doc": "returns",
+    "section": "Condition"
    }
   ],
-  "score": 3.268
+  "score": 3.357
  },
  {
   "lang": "en",
   "question": "It arrived on 12 December.",
-  "answer": "From the shipping policy:\n\nInternational: We ship to the Gulf, Jordan and Lebanon: 7 to 12 working days, flat EGP 450, and the customer pays any\ncustoms duty on arrival.",
-  "refused": false,
+  "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
+  "refused": true,
   "sources": [
    {
     "doc": "shipping",
     "section": "International"
    }
   ],
-  "score": 1.866
+  "score": 1.887
  },
  {
   "lang": "ar",
   "question": "الاسترجاع بياخد كام يوم لحد ما الفلوس ترجع؟",
-  "answer": "من سياسة الاسترجاع:\n\nالمدة: تقدر ترجّع أي منتج خلال 30 يوم من يوم الاستلام، للاسترجاع أو الاستبدال. المدة بتبدأ من يوم ما الكوريير بيسجّل\nإن الطلب اتسلّم، مش من يوم الطلب.\n\nميعاد رد الفلوس: الفلوس بترجع على نفس طريقة الدفع خلال 5 أيام عمل من وصول الشنطة للمخزن. طلبات الدفع عند الاستلام بترجع بتحويل\nبنكي أو محفظة، فبنطلب البيانات وقت الموافقة على الإرجاع.\n\nالاستبدال: الاستبدال بمقاس أو لون تاني مجاني: بنشحن البديل أول ما الكوريير يمسح الإرجاع.",
+  "answer": "من سياسة الاسترجاع:\n\nميعاد رد الفلوس: الفلوس بترجع على نفس طريقة الدفع خلال 5 أيام عمل من وصول الشنطة للمخزن. طلبات الدفع عند الاستلام بترجع بتحويل\nبنكي أو محفظة، فبنطلب البيانات وقت الموافقة على الإرجاع.\n\nالمدة: تقدر ترجّع أي منتج خلال 30 يوم من يوم الاستلام، للاسترجاع أو الاستبدال. المدة بتبدأ من يوم ما الكوريير بيسجّل\nإن الطلب اتسلّم، مش من يوم الطلب.\n\nإزاي تبدأ الاسترجاع: ابعتلنا رقم الطلب والمنتج اللي عايز ترجعه. بنرد في خلال يوم عمل واحد ببوليصة إرجاع. سلّم الشنطة في أي فرع كوريير؛\nالشحن مجاني لأول إرجاع في الطلب و60 جنيه لكل إرجاع تاني في نفس الطلب.",
   "refused": false,
   "sources": [
-   {
-    "doc": "returns",
-    "section": "المدة"
-   },
    {
     "doc": "returns",
     "section": "ميعاد رد الفلوس"
    },
    {
     "doc": "returns",
-    "section": "الاستبدال"
+    "section": "المدة"
+   },
+   {
+    "doc": "returns",
+    "section": "إزاي تبدأ الاسترجاع"
    }
   ],
-  "score": 2.914
+  "score": 4.001
  },
  {
   "lang": "ar",
@@ -61,20 +65,24 @@
     "section": "الشحن الدولي"
    }
   ],
-  "score": 2.753
+  "score": 2.556
  },
  {
   "lang": "en",
   "question": "What size duvet cover do I need for a king bed?",
-  "answer": "From the sizing policy:\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.",
+  "answer": "From the sizing policy:\n\nBed linen: Single: fitted sheet 90×190 cm, duvet cover 160×220 cm.\nDouble: fitted sheet 140×200 cm, duvet cover 200×220 cm.\nKing: fitted sheet 180×200 cm, duvet cover 240×220 cm.\n\nIf you are between sizes: Take the larger size for duvet covers and the smaller for rugs. If it is wrong, the first exchange is free.",
   "refused": false,
   "sources": [
    {
     "doc": "sizing",
     "section": "Bed linen"
+   },
+   {
+    "doc": "sizing",
+    "section": "If you are between sizes"
    }
   ],
-  "score": 6.789
+  "score": 9.162
  },
  {
   "lang": "en",
@@ -91,15 +99,32 @@
     "section": "Cash on delivery"
    }
   ],
-  "score": 6.417
+  "score": 5.949
  },
  {
   "lang": "ar",
   "question": "kam youm el estbdal w law el ma2as ghalat?",
   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
   "refused": true,
-  "sources": [],
-  "score": 0.0
+  "sources": [
+   {
+    "doc": "sizing",
+    "section": "If you are between sizes"
+   },
+   {
+    "doc": "returns",
+    "section": "Exchanges"
+   },
+   {
+    "doc": "sizing",
+    "section": "Bed linen"
+   },
+   {
+    "doc": "sizing",
+    "section": "Towels"
+   }
+  ],
+  "score": 2.798
  },
  {
   "lang": "en",
@@ -112,7 +137,7 @@
     "section": "If tracking has not moved for 3 days"
    }
   ],
-  "score": 7.212
+  "score": 7.063
  },
  {
   "lang": "ar",
@@ -127,21 +152,26 @@
   "question": "Do you offer student discounts?",
   "answer": "The shop's documents do not answer that. I can help with returns, shipping, sizes, payment, order tracking and the catalogue; for anything else, message the shop directly.",
   "refused": true,
-  "sources": [],
-  "score": 0.0
+  "sources": [
+   {
+    "doc": "payment",
+    "section": "Discount codes"
+   }
+  ],
+  "score": 3.721
  },
  {
   "lang": "en",
   "question": "What is the price of the towel set of four?",
-  "answer": "From the sizing policy:\n\nTowels: Bath towel 70×140 cm. Hand towel 50×90 cm. Face towel 30×50 cm.",
+  "answer": "From the catalogue policy:\n\nStock: Sheet sets and towels ship from the Cairo warehouse. Rugs NH-301 and NH-302 are made to order and take 10 working\ndays before dispatch. Pillows NH-501 are out of stock until 15 January.",
   "refused": false,
   "sources": [
    {
-    "doc": "sizing",
-    "section": "Towels"
+    "doc": "catalogue",
+    "section": "Stock"
    }
   ],
-  "score": 2.978
+  "score": 2.809
  },
  {
   "lang": "ar",
@@ -154,6 +184,6 @@
     "section": "المخزون"
    }
   ],
-  "score": 1.839
+  "score": 3.655
  }
 ]

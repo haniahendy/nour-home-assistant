@@ -24,7 +24,8 @@ Saved session, visible without installing anything: **https://haniahendy.github.
 python3 app/server.py          # http://127.0.0.1:8000  chat UI + POST /ask
 python3 src/evaluate.py        # runs the 50-question evaluation set, writes eval/report.json
 python3 src/transcript.py      # regenerates the saved session in demo/
-python3 tests/test_chatbot.py  # 25 checks
+python3 tests/test_chatbot.py  # 27 checks
+python3 src/evaluate.py --set eval/questions_heldout.jsonl --out eval/report_heldout.json
 ```
 
 `POST /ask {"question": "الشحن جوه مصر بكام؟"}` returns:
@@ -36,34 +37,47 @@ python3 tests/test_chatbot.py  # 25 checks
 
 ## Evaluation
 
-50 questions: 39 answerable (18 English, 18 Arabic, 3 Arabizi) and 11 that must be refused, of which 2 are
-out of scope (nothing related in the documents) and 9 are near misses (the documents talk about the topic but do not
-answer the question, such as a student discount or a shop in Alexandria).
+Two sets, both in `eval/`:
 
-| Metric | Result |
-|---|---|
-| Answer accuracy (all facts present) | **71.8%** — English 88.9%, Arabic 57.1% |
-| Refusal correctness | **63.6%** — out of scope 100%, near miss 50% |
-| Hallucination rate (answered when it should refuse) | **36.4%** (4 of 11) |
-| Unsupported answer rate (answered, expected fact missing) | 12.8% |
-| Wrong refusal rate (refused an answerable question) | 15.4% |
+- **Tuned set** (`questions.jsonl`, 50 questions) — written first and used to choose the thresholds.
+- **Held-out set** (`questions_heldout.jsonl`, 42 questions) — written after the fixes and run once. These are the
+  numbers to trust.
 
-Thresholds were chosen on this set (BM25 score ≥ 1.3, question coverage ≥ 0.25, at least one informative word
-matched), so the numbers are optimistic and a held-out set would be lower.
+| Metric | Before (tuned set) | After (tuned set) | After (held-out) |
+|---|---|---|---|
+| Answer accuracy | 71.8% | **79.5%** | **64.7%** |
+| English accuracy | 88.9% | 83.3% | 68.8% |
+| Arabic accuracy | 57.1% | **76.2%** | 61.1% |
+| Refusal correctness | 63.6% | **72.7%** | 62.5% |
+| Hallucination rate | 36.4% | **27.3%** | 37.5% |
+| Unsupported answer rate | 12.8% | 5.1% | 8.8% |
+| Wrong refusal rate | 15.4% | 15.4% | 26.5% |
+
+Read the third column, not the second: the tuned numbers are inflated by threshold choice, and the held-out set is
+about seven points lower on accuracy. The gap is the honest measure of how much of the improvement generalises.
+
+### What changed between the two columns
+
+1. **A gate that checks the passage answers the question.** Retrieval now has to satisfy an answer-type test: a
+   price question must land on a passage with an amount, a duration question on a passage with days or hours, a date
+   question on a passage with a month, and the passage must mention at least half of the question's specific words.
+   Near-miss refusals went from 37.5% to 62.5% on the tuned set and 60% on the held-out set.
+2. **Arabic normalisation and retrieval.** Light stemming (definite article and common suffixes), a domain synonym
+   table (شحن/توصيل, استرجاع/ارجاع, سعر/بكام), and an Arabizi dictionary grown from 30 to 70 entries. Arabic accuracy
+   went from 57.1% to 76.2% on the tuned set, and 61.1% on the held-out set.
 
 ### The errors, honestly
 
-- **Near misses are the real failure mode.** "Do you offer student discounts?" retrieves the *discount codes*
-  paragraph, and "Do you have a shop in Alexandria?" retrieves *delivery times* for Alexandria. Both passages share
-  the vocabulary of the question, so a lexical retriever cannot tell that they answer a different question. All four
-  hallucinated answers are this case.
-- **Arabic is much weaker than English** (57.1% against 88.9%). Arabic questions are short and the dialect words
-  often do not appear in the documents, so the right passage ranks lower and the second-best passage is sometimes
-  returned instead.
-- **Arabizi is the weakest slice**: 1 of 3 correct. The word bridge is a 30-entry dictionary, not a transliteration
-  model.
-- **Unsupported answers** (5 of 39) are cases where the right document was found but the wrong section was quoted,
-  for example a price question that returned the size table.
+- **Near misses still slip through.** "Do you have a shop in Alexandria?" finds the delivery times for Alexandria,
+  and "في خصم للطلبة؟" finds the discount-codes paragraph, because the passages share the question's words. The gate
+  catches most of these but not all: three of eleven refusal questions on the tuned set and three of eight on the
+  held-out set are answered anyway.
+- **Unsupported answers** are the right document with the wrong section quoted, for example a price question that
+  returned the size table (2 on the tuned set, 3 on the held-out set).
+- **Wrong refusals** are mostly questions that need two documents at once ("how quickly do I get my money back after
+  a return" needs the refund timing and the return route) and Arabizi that the 70-entry dictionary does not cover.
+- **Arabic is still behind English** (61.1% against 68.8% on held-out). Short Arabic questions carry few content
+  words, so one missing word is a large share of the question.
 
 ## Limits
 

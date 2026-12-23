@@ -1,0 +1,42 @@
+{"id":"h-en-01","lang":"en","question":"What is the return window?","facts":["30 days"]}
+{"id":"h-en-02","lang":"en","question":"How quickly do I get my money back after a return?","facts":["5 working days"]}
+{"id":"h-en-03","lang":"en","question":"What does delivery cost to Giza?","facts":["EGP 45"]}
+{"id":"h-en-04","lang":"en","question":"Do you charge for the second return in one order?","facts":["EGP 60"]}
+{"id":"h-en-05","lang":"en","question":"How long is delivery to Jordan?","facts":["7 to 12"]}
+{"id":"h-en-06","lang":"en","question":"What is the cut-off time for same-day dispatch?","facts":["2 pm"]}
+{"id":"h-en-07","lang":"en","question":"Is cash on delivery limited to a maximum order value?","facts":["5,000"]}
+{"id":"h-en-08","lang":"en","question":"What does a cash-on-delivery order cost in fees?","facts":["EGP 15"]}
+{"id":"h-en-09","lang":"en","question":"What are the measurements of a double fitted sheet?","facts":["140×200"]}
+{"id":"h-en-10","lang":"en","question":"How big is the bath towel?","facts":["70×140"]}
+{"id":"h-en-11","lang":"en","question":"When will the rugs be ready to ship?","facts":["10 working days"]}
+{"id":"h-en-12","lang":"en","question":"How long does a courier investigation take?","facts":["48 hours"]}
+{"id":"h-en-13","lang":"en","question":"What does an AR tracking number mean?","facts":["Aramex"]}
+{"id":"h-en-14","lang":"en","question":"How many delivery attempts before the parcel comes back?","facts":["twice"]}
+{"id":"h-en-15","lang":"en","question":"Which payment methods do you accept?","facts":["Visa"]}
+{"id":"h-en-16","lang":"en","question":"What does the linen duvet cover cost in king size?","facts":["1,900"]}
+{"id":"h-ar-01","lang":"ar","question":"مدة الاسترجاع قد ايه؟","facts":["30 يوم"]}
+{"id":"h-ar-02","lang":"ar","question":"فلوسي ترجع بعد قد ايه من الإرجاع؟","facts":["5 أيام عمل"]}
+{"id":"h-ar-03","lang":"ar","question":"التوصيل للجيزة بكام؟","facts":["45 جنيه"]}
+{"id":"h-ar-04","lang":"ar","question":"الإرجاع التاني في نفس الطلب عليه فلوس؟","facts":["60 جنيه"]}
+{"id":"h-ar-05","lang":"ar","question":"الشحن للأردن بياخد كام يوم؟","facts":["7 لـ 12"]}
+{"id":"h-ar-06","lang":"ar","question":"آخر ميعاد للطلب عشان يتجهز نفس اليوم؟","facts":["2 الضهر"]}
+{"id":"h-ar-07","lang":"ar","question":"الدفع عند الاستلام ليه حد أقصى؟","facts":["5000"]}
+{"id":"h-ar-08","lang":"ar","question":"رسوم التحصيل كام؟","facts":["15 جنيه"]}
+{"id":"h-ar-09","lang":"ar","question":"مقاس الملاءة الدوبل قد ايه؟","facts":["140×200"]}
+{"id":"h-ar-10","lang":"ar","question":"فوطة الحمام مقاسها ايه؟","facts":["70×140"]}
+{"id":"h-ar-11","lang":"ar","question":"السجاد بيتجهز في كام يوم؟","facts":["10 أيام عمل"]}
+{"id":"h-ar-12","lang":"ar","question":"التحقيق مع الكوريير بياخد قد ايه؟","facts":["48 ساعة"]}
+{"id":"h-ar-13","lang":"ar","question":"رقم التتبع AR بيبقى مين؟","facts":["أرامكس"]}
+{"id":"h-ar-14","lang":"ar","question":"الكوريير بيجي كام مرة قبل ما الشنطة ترجع؟","facts":["مرتين"]}
+{"id":"h-ar-15","lang":"ar","question":"بتقبلوا ميزة؟","facts":["ميزة"]}
+{"id":"h-ar-16","lang":"ar","question":"غطاء اللحاف الكتان الكينج بكام؟","facts":["1900"]}
+{"id":"h-dz-01","lang":"ar","question":"law 3ayez arg3 el 7aga, kam youm 3andoko?","facts":["30 يوم"]}
+{"id":"h-dz-02","lang":"ar","question":"el estbdal by3mel eh law el ma2as mesh 3ala el ba3d?","facts":["مجاني"]}
+{"id":"h-ref-01","lang":"en","question":"Do you stock lamps and mirrors?","refuse":true,"refuse_type":"out_of_scope"}
+{"id":"h-ref-02","lang":"en","question":"Can I pay in instalments over 12 months?","refuse":true,"refuse_type":"near_miss"}
+{"id":"h-ref-03","lang":"en","question":"Is there a shop assistant who can come to my house?","refuse":true,"refuse_type":"near_miss"}
+{"id":"h-ref-04","lang":"en","question":"What is the weather in Cairo tomorrow?","refuse":true,"refuse_type":"out_of_scope"}
+{"id":"h-ref-05","lang":"ar","question":"بتصنعوا أثاث؟","refuse":true,"refuse_type":"out_of_scope"}
+{"id":"h-ref-06","lang":"ar","question":"في خصم للطلبة؟","refuse":true,"refuse_type":"near_miss"}
+{"id":"h-ref-07","lang":"ar","question":"بتوصلوا للسودان؟","refuse":true,"refuse_type":"near_miss"}
+{"id":"h-ref-08","lang":"ar","question":"الضمان على السجاد كام سنة؟","refuse":true,"refuse_type":"near_miss"}

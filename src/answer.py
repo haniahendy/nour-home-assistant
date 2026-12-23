@@ -3,6 +3,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gate  # noqa: E402
 from retrieve import Index  # noqa: E402
 from text import is_arabic, tokens  # noqa: E402
 
@@ -30,15 +31,22 @@ class Assistant:
         if not tokens(question):
             return self._refusal(lang, [])
         hits = self.index.search(question, k=4, lang=lang)
-        q = list(dict.fromkeys(tokens(question)))
+        q_all = list(dict.fromkeys(tokens(question)))
+        q = [t for t in q_all if t not in gate.GENERIC] or q_all
         coverage = 0.0
         if hits and q:
             covered = [t for t in q if t in set(hits[0][1]["tokens"])]
             coverage = len(covered) / len(q)
         best_idf = max((self.index.idf(t) for t in q if t in self.index.df), default=0.0)
-        if (not hits or hits[0][0] < self.min_score or coverage < MIN_COVERAGE
-                or best_idf < MIN_IDF):
+        if not hits or hits[0][0] < self.min_score or coverage < MIN_COVERAGE or best_idf < MIN_IDF:
             return self._refusal(lang, hits)
+        top_score, top_chunk = hits[0]
+        quoted = [c for s_, c in hits if c["doc"] == top_chunk["doc"] and s_ >= top_score * SAME_DOC_RATIO][:3]
+        ok, reason = gate.check(question,
+                                " ".join(c["section"] + " " + c["text"] for c in quoted),
+                                set().union(*[set(c["tokens"]) for c in quoted]))
+        if not ok:
+            return self._refusal(lang, hits, reason)
         score, top = hits[0]
         parts = [top]
         for s, c in hits[1:]:
@@ -55,8 +63,9 @@ class Assistant:
                 "sources": [{"doc": p["doc"], "section": p["section"]} for p in parts],
                 "score": round(score, 3)}
 
-    def _refusal(self, lang, hits):
+    def _refusal(self, lang, hits, reason="nothing relevant found"):
         return {"answer": REFUSAL_AR if lang == "ar" else REFUSAL_EN, "refused": True, "lang": lang,
+                "reason": reason,
                 "sources": [{"doc": c["doc"], "section": c["section"]} for _, c in hits],
                 "score": round(hits[0][0], 3) if hits else 0.0}
 

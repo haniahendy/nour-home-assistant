@@ -12,6 +12,8 @@ from answer import Assistant  # noqa: E402
 from text import normalise_arabic  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import argparse
+
 ITEMS = ROOT / "eval" / "questions.jsonl"
 OUT = ROOT / "eval" / "report.json"
 
@@ -22,7 +24,11 @@ def flat(text):
 
 
 def main():
-    items = [json.loads(line) for line in ITEMS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--set", default=str(ITEMS))
+    parser.add_argument("--out", default=str(OUT))
+    args = parser.parse_args()
+    items = [json.loads(line) for line in pathlib.Path(args.set).read_text(encoding="utf-8").splitlines() if line.strip()]
     assistant = Assistant()
     rows = []
     for item in items:
@@ -76,7 +82,7 @@ def main():
         "failures": [r for r in rows if r["outcome"] in ("unsupported", "wrong_refusal", "hallucinated")],
         "rows": rows,
     }
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    pathlib.Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("items", "answer_accuracy", "refusal_correctness",
                                              "hallucination_rate", "unsupported_answer_rate",
                                              "wrong_refusal_rate", "accuracy_by_language", "refusal_by_type",
